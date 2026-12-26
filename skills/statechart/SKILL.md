@@ -15,7 +15,7 @@ Before coding any multi-state workflow (interactions, async jobs, retries, circu
 ## Workflow
 
 1. **Draw a separate, uncompressed Mermaid diagram in `plans/`.** One `stateDiagram-v2` or `flowchart` per subsystem or user journey—never compress unrelated flows into one giant diagram, and archive rather than delete old diagrams when updating. Link the **owning enum/module path** directly under the diagram to catch diagram-to-code drift.
-2. **Replace boolean soup with a tagged union / enum.** Give each state its own variant carrying **only** the data valid in that state (e.g., `Pending { target, start }`, `Panning { last }`, `Selecting { anchor, additive }`).
+2. **Replace boolean soup with a tagged union / enum.** Give each state its own variant carrying **only** the data valid in that state (e.g., `Pending { target, start }`, `Panning { last }`, `Selecting { anchor, additive }`). Express transitions as a **pure, deterministic tick** (`step(state, event) → (next_state, effects[])`, zero IO or clock reads) so the same table/function drives production code, tests, and—when possible—generates the Mermaid diagram (no drift).
 3. **List every transition, guard, and invalid move.**
    - `State + Event [Guard] → NextState + SideEffect`
    - Explicitly reject or no-op impossible transitions instead of letting them corrupt state.
