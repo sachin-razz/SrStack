@@ -37,6 +37,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Plan, record a design decision, or update delivery status | [Plans and decisions log](../plans-and-decisions-log/SKILL.md) |
 | Bound parsers, memory, and hot loops | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) for Rust-specific checks |
 | Measure speed, FPS, startup, allocations, or size | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) for Rust or WASM tooling |
+| Test a new feature or idea from the console before implementing | [Console spike](../console-spike/SKILL.md) |
 | Diagnose, reproduce, and verify behavior | [Evidence-first verification](../evidence-first-verification/SKILL.md) |
 | Handle commits, PRs, dependencies, or vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
 | Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |
