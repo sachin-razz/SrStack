@@ -4,8 +4,8 @@ description: >-
   Use when designing a multi-state workflow, lifecycle, editor, retry loop, or
   protocol: model it as an explicit tagged-union state machine with a separate,
   uncompressed Mermaid diagram before coding, eliminating boolean soup and
-  invalid transitions. Optionally verify critical invariants with a TLA+ model
-  (reporting the shortest counterexample path) or Lean proof.
+  invalid transitions. Verify critical invariants via TLA+ (shortest
+  counterexample path), Lean, or a bounded BFS script in research/.
 ---
 
 # Statechart
@@ -14,20 +14,26 @@ Before coding any multi-state workflow (interactions, async jobs, retries, circu
 
 ## Workflow
 
-1. **Draw a separate, uncompressed Mermaid diagram in `plans/`.** One `stateDiagram-v2` or `flowchart` per subsystem or user journey—never compress unrelated flows into one giant diagram, and archive rather than delete old diagrams when updating.
+1. **Draw a separate, uncompressed Mermaid diagram in `plans/`.** One `stateDiagram-v2` or `flowchart` per subsystem or user journey—never compress unrelated flows into one giant diagram, and archive rather than delete old diagrams when updating. Link the **owning enum/module path** directly under the diagram to catch diagram-to-code drift.
 2. **Replace boolean soup with a tagged union / enum.** Give each state its own variant carrying **only** the data valid in that state (e.g., `Pending { target, start }`, `Panning { last }`, `Selecting { anchor, additive }`).
 3. **List every transition, guard, and invalid move.**
    - `State + Event [Guard] → NextState + SideEffect`
    - Explicitly reject or no-op impossible transitions instead of letting them corrupt state.
    - Include resilience states where relevant (`RetryWait`, `CircuitOpen`, `Failed`, `Closed`).
 4. **Design for suspension.** Keep state values plain and serializable so sessions, jobs, or workers can suspend, persist, and rehydrate cleanly.
-5. **Formal check (optional — for high-stakes concurrency, protocols, or invariants).**
-   - **TLA+ / TLC:** specify states, `Init`, `Next`, and invariants (safety + liveness). Run TLC when available; if an invariant fails, **capture and draw the shortest counterexample path** as a Mermaid sequence/state trace (`S₀ → S₁ → ... → violation`), fix the model first, then mirror the fix in code.
+5. **Check the 4 standard invariants.**
+   - **No stuck states:** every non-terminal state has an exit, retry cap, or timeout.
+   - **Idempotency:** duplicate or late events never double-charge, double-send, or corrupt state.
+   - **Cancel & cleanup:** aborting mid-flight releases locks, timers, and temporary resources.
+   - **Rehydration parity:** suspend → serialize → reload → resume produces the same next transition.
+6. **Formal check (optional — for high-stakes concurrency, protocols, or invariants).**
+   - **TLA+ / TLC:** specify states, `Init`, `Next`, and invariants (safety + liveness). Run TLC when available; if an invariant fails, **draw the shortest counterexample path** as a Mermaid trace (`S₀ → S₁ → ... → violation`), fix the model first, then mirror the fix in code.
    - **Lean:** prove key invariants or impossible transitions mathematically when deterministic logic warrants proof beyond bounded model checking.
-   - Report whether TLC/Lean was actually executed (with command + output) or only sketched. Never claim a model is verified without running the checker.
-6. **Prove transitions and wiring.**
-   - Test both **valid** transitions and **invalid/duplicate** events through the real state-machine entry point ([evidence-first verification](../evidence-first-verification/SKILL.md)).
-   - Confirm no state or event is orphaned/dead ([wiring audit](../wiring-audit/SKILL.md)).
+   - **No TLC/Lean installed?** Write a small bounded **BFS state-explorer script in `research/`** over the finite `(state, event)` graph to check invariants and print the **shortest failing path** from the console.
+   - Report whether TLC/Lean/BFS actually ran (with command + output) or was only sketched. Never claim a model is verified without running the checker.
+7. **Turn counterexamples into regression tests & verify wiring.**
+   - Convert every violating trace (`S₀ → S₁ → ... → violation`) into a **failing regression test** first (red-before-green), then verify it passes after the fix ([evidence-first verification](../evidence-first-verification/SKILL.md)).
+   - Confirm no state or event is orphaned or missing from the diagram ([wiring audit](../wiring-audit/SKILL.md)).
 
 ## Pairing
 
