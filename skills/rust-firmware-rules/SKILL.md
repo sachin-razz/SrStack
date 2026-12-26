@@ -17,5 +17,12 @@ Use [firmware rules](../firmware-rules/SKILL.md) for shared memory, work, and in
 - When the change affects a promised allocation bound or allocation-free tick, use a scoped counting-allocator test where repository rules allow it. Keep any required `#[allow(unsafe_code)]` inside the test harness and report any allocation site the proof excludes.
   - For hostile input, assert a typed error and a cap on the largest allocation. A truncated header declaring millions of entries is a useful case.
   - For the hot path, warm the inputs, measure one tick, and assert its allocation budget.
-- **Kani (optional, for high-stakes Rust kernels/decoders):** run bounded model checking directly on real Rust functions (`#[kani::proof]`) to prove absence of panics, integer overflows, out-of-bounds indexing, and safety invariants for all inputs up to a bound—no separate model language needed. Report the exact `cargo kani` command and result; never claim proven if Kani was not run.
-- Use [evidence-first verification](../evidence-first-verification/SKILL.md) for the regression and console evidence. For a quantified performance claim, use [Rust benchmark audit](../rust-bench-audit/SKILL.md).
+## 3-Tool Verification Ladder (Rust)
+
+Pick the lightest tool that proves the risk—do not claim a tool proved anything unless you ran it fresh:
+
+1. **Kani** — start here for real Rust functions (zero new language): bounded checks for panics, integer overflows, out-of-bounds indexing, and invariants (`#[kani::proof]`, `cargo kani`).
+2. **Verus** — step up for unbounded proofs **inside `.rs` files** on low-level systems code, storage, concurrent data structures, hypervisors, or protocols (SMT-automated via Z3).
+3. **Aeneas + Lean 4** — step up for **clean Rust + full Lean 4 / Mathlib power** on a pure critical core (crypto, codec, complex algorithm, or state machine; see [statechart](../statechart/SKILL.md)).
+
+Use [evidence-first verification](../evidence-first-verification/SKILL.md) for the regression and console evidence. For a quantified performance claim, use [Rust benchmark audit](../rust-bench-audit/SKILL.md).
