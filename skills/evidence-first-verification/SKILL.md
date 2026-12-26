@@ -1,11 +1,24 @@
 ---
 name: evidence-first-verification
-description: Diagnose and verify changes through real console commands, using focused regression checks and copy-pasteable proof.
+description: >-
+  Diagnose and verify changes through fresh live console commands, focused
+  regression checks, and copy-pasteable proof. Use when debugging, fixing a
+  bug, or about to claim work is complete, fixed, passing, or ready to commit.
 ---
 
 # Evidence-First Verification
 
-Every completed fix needs live console proof. Run the smallest command that exercises the behavior through its normal entry point. Give the user a copy-pasteable command, preferably one line, and the observed result. Match the evidence to the claim. Compilation proves a build, and a mocked check proves only the behavior it exercises.
+**No claim without fresh verification evidence.** Every completed fix needs live console proof run **in the current turn** through the normal entry point. Give the user a copy-pasteable command (preferably one line) and the observed result. Match the evidence to the claim: compilation proves a build, and a mocked check proves only the behavior it exercises.
+
+## Fresh-Output Gate
+
+Before claiming anything is fixed, passing, clean, or done:
+
+1. **Identify** the exact command that proves the claim.
+2. **Run** the full command fresh in this turn (never rely on a prior run or memory).
+3. **Read** the full output, exit code, and failure count—never trust a subagent's summary without inspecting the actual output/diff.
+4. **Verify** the output directly confirms the claim. If not, state the actual status with evidence.
+5. **Stop on red flags:** hedging words (`should`, `probably`, `seems to`), partial checks treated as full passes, or committing/pushing without a fresh run.
 
 ## Reproduce and fix
 
