@@ -27,6 +27,11 @@ panic = "abort"
 strip = true
 ```
 
+## Architecture & Boundary Guards
+
+- **Sans-IO core crate vs. thin async shell:** keep protocol, room, and state logic in a sans-IO crate (`bytes in → actions out`, no async runtime/sockets) so it is deterministic and testable in memory; wrap it in a thin Tokio/web server crate.
+- **Automated domain-boundary test:** enforce "no domain vocabulary in core crates" with a small integration test that scans `crates/**/*.rs` against a banned-words list and fails CI if product terms leak in.
+
 ## Cargo gates
 
 For a Rust PR, use the project's equivalents of:
