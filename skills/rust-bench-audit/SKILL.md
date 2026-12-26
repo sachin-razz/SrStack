@@ -1,6 +1,6 @@
 ---
 name: rust-bench-audit
-description: Apply Rust and WASM benchmark tooling without distorting timing, optimizer behavior, or allocation counts.
+description: Use when writing or auditing Rust and WASM benchmarks to avoid distorting timing, optimizer behavior, or allocation counts.
 ---
 
 # Rust Benchmark Audit

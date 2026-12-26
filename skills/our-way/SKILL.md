@@ -1,11 +1,10 @@
 ---
 name: our-way
 description: >-
-  Apply the four-pillar SrStack operating ethos ("Our Way"): packages not copies
-  (framework as thin bridge), data over code through a guarded integration
-  pipeline, fix root causes with mandatory live console proof, and record
-  material work while shipping in tight verified loops. Use as a quick
-  alignment check before designing, refactoring, debugging, or shipping changes.
+  Use when doing a quick alignment check before designing, refactoring,
+  debugging, or shipping changes—applies the four-pillar SrStack ethos:
+  packages not copies, data over code through a guarded pipeline, root-cause
+  fixes with live console proof, and tight verified loops.
 ---
 
 # Our Way

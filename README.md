@@ -74,6 +74,12 @@ mkdir -p ~/.agents/skills
 cp -r skills/* ~/.agents/skills/
 ```
 
+## Scripts & Hooks
+
+- [`scripts/wiring-check.mjs`](scripts/wiring-check.mjs) — finds newly added Rust/Python/JS/TS/Go symbols in a git diff with `0` production callers (separating test/example refs) and flags obvious stubs (`--base <ref>`, `--staged`, `--strict`).
+- [`scripts/check.mjs`](scripts/check.mjs) — validates frontmatter, `name` match, duplicates, `README.md` coverage, and relative links (`npm run check`).
+- [`hooks/session-start.sh`](hooks/session-start.sh) + [`hooks/hooks.json`](hooks/hooks.json) — optional `SessionStart` hook that prints a compact reminder to route through `srstack-mode` (add to your Claude Code / Codex / Antigravity hook config manually).
+
 ## License
 
 [MIT](LICENSE)

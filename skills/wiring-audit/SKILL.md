@@ -1,12 +1,9 @@
 ---
 name: wiring-audit
 description: >-
-  Audit whether newly built or ported subsystems are actually wired into
-  production callers, check for stubbed/bluffed returns, verify ground-truth
-  output beyond "0 errors", and run an 8-dimension parity audit (AST branching,
-  effective LOC ratio, side effects, auth guards, transactions, error parity,
-  orphans, streaming). Use after finishing a milestone, porting a module, or
-  auditing a repo for false-positive parity.
+  Use when finishing a milestone, porting a module, or auditing a repo for
+  false-positive parity: check real production callers, stubbed returns,
+  ground-truth output beyond "0 errors", and an 8-dimension parity audit.
 ---
 
 # Wiring Audit
@@ -14,6 +11,12 @@ description: >-
 Code that compiles, returns HTTP 200, and passes happy-path tests can still have **false-positive parity** or **zero production callers**. Audit wiring and real behavior before calling a subsystem done.
 
 ## Core Checklist
+
+0. **Run the scanner first (optional quick pass):**
+   ```sh
+   node scripts/wiring-check.mjs --base main --strict
+   ```
+   Flags newly added Rust/Python/JS/TS/Go symbols with `0` production callers (separating test/example refs) and obvious stub lines.
 
 1. **Trace real production callers.** Search every new module, codec, guard, or helper across the codebase. Distinguish:
    - Called from a real production entry point

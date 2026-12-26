@@ -1,6 +1,6 @@
 ---
 name: rust-firmware-rules
-description: Apply safe Rust error and allocation practices to parsers, hot loops, and other resource-sensitive code.
+description: Use when writing or optimizing safe Rust parsers, decoders, hot loops, and allocation-sensitive code.
 ---
 
 # Rust Firmware Rules

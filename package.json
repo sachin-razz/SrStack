@@ -16,6 +16,8 @@
   },
   "files": [
     "bin",
+    "hooks",
+    "scripts",
     "skills",
     "templates",
     ".github",

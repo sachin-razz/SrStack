@@ -1,6 +1,6 @@
 ---
 name: session-discipline
-description: Keep a build session within its active milestone, preserve unrelated work, and clean up the resources it starts.
+description: Use when starting, focusing, or closing a build session to stay within the active milestone, protect unrelated work and secrets, and clean up started resources.
 ---
 
 # Session Discipline

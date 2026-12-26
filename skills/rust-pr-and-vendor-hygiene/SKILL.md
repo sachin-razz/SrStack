@@ -1,6 +1,6 @@
 ---
 name: rust-pr-and-vendor-hygiene
-description: Set up and check Cargo workspace lints, release defaults, and Rust-specific PR gates.
+description: Use when setting up or checking Cargo workspace lints, release defaults, domain boundaries, sans-IO crates, and Rust PR gates.
 ---
 
 # Rust PR and Vendor Hygiene

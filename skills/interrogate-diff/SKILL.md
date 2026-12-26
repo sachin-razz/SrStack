@@ -1,10 +1,10 @@
 ---
 name: interrogate-diff
 description: >-
-  Run an adversarial self-review on a diff before committing or opening a PR:
+  Use when reviewing a non-trivial diff before committing or opening a PR:
   actively try to break bounds, error/OOM/cleanup paths, hot-path allocations,
   egress/SSRF/secret leaks, unwired stubs, missing regression tests, and
-  out-of-scope edits. Use before finalizing any non-trivial change.
+  out-of-scope edits.
 ---
 
 # Interrogate Diff

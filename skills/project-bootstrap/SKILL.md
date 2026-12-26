@@ -1,11 +1,9 @@
 ---
 name: project-bootstrap
 description: >-
-  Bootstrap any new project (Rust, TypeScript/JS, Python, Go, or mixed) with the
-  standard SrStack layout: plans/ directory (architecture, implemented log,
-  decisions), leftovers.md handoff file, vendor/README.md ledger,
-  .github/pull_request_template.md, and language-appropriate lint/test gates. Use
-  whenever starting or initializing a new repository.
+  Use when starting or initializing any new repository (Rust, TypeScript/JS,
+  Python, Go, or mixed): scaffolds plans/, leftovers.md, vendor/README.md,
+  .github/pull_request_template.md, and language-appropriate lint/test gates.
 ---
 
 # Project Bootstrap

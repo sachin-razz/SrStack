@@ -1,10 +1,10 @@
 ---
 name: console-spike
 description: >-
-  Test a new feature, API, or implementation approach from the console via a
-  small probe or standalone research/ file before writing production code. If
-  one implementation fails, disprove that approach and propose alternative ways
-  to make the feature work—never dismiss the feature or idea itself.
+  Use when testing a new feature, API, or implementation approach from the
+  console or a standalone research/ file before writing production code. If one
+  implementation fails, disprove that approach and propose alternative ways to
+  make the feature work—never dismiss the feature or idea itself.
 ---
 
 # Console Spike

@@ -1,11 +1,10 @@
 ---
 name: statechart
 description: >-
-  Model tricky workflows, lifecycles, editors, retries, or protocols as an
-  explicit tagged-union state machine with a separate, uncompressed Mermaid
-  diagram before coding. Eliminate boolean soup, define invalid transitions,
-  keep states serializable for suspension, and verify every transition from the
-  console.
+  Use when designing a multi-state workflow, lifecycle, editor, retry loop, or
+  protocol: model it as an explicit tagged-union state machine with a separate,
+  uncompressed Mermaid diagram before coding, eliminating boolean soup and
+  invalid transitions.
 ---
 
 # Statechart
