@@ -41,4 +41,5 @@ Answer before creating any new crate or package:
 - **Product features as data & aliases:** describe providers, connectors, operations, kinds, slots, and rules as validated declarative configs instead of per-vendor functions. When renaming or moving public symbols, keep old names as aliases.
 - **Real parsers/AST over brittle regex:** for structured syntax, expressions, or templates, use a proper parser/AST instead of growing regex chains; migrate callers onto the parser before removing the old regex.
 - **Install-on-use subsystems:** avoid runtime branches inside `step()`/`tick()` that pin unused code into binaries or WASM; register optional subsystems only when the host explicitly enables them.
+- **Local-first DB parity:** run the exact same SQL migrations against an embedded local database (e.g., PGlite/SQLite) in dev and the production database (e.g., Postgres) in prod so local work and tests need zero external setup.
 - **Headless SDKs:** keep SDKs free of CSS and opinionated class names; leave styling to the host application.
