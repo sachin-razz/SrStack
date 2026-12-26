@@ -27,6 +27,15 @@ Prefix every feature or module section heading with one status tag:
 - **`[PLANNED]`** — design only; **never** refer to unbuilt crates, modules, or scripts in present tense as if they exist.
 - **`[REJECTED]`** — evaluated and declined.
 
+## Primary Issue & Feature Tracker (`plans/issue_and_new_features.md`)
+
+Track active issues and new features in `plans/issue_and_new_features.md` grouped by status (`open` · `in progress` · `done`). Use numbered entries that record:
+- **Where it was found** (file/line, test, or probe)
+- **What it blocks** (downstream tasks or users)
+- **Agreed priority** (`P0` / `P1` / `P2`)
+- **Decisions** made along the way
+- **Probe / test results** proving reproduction or resolution
+
 ## "Measured and Decided" Ledger
 
 Maintain a short section titled **Measured and decided (do not re-propose)** so future sessions skip dead ends:

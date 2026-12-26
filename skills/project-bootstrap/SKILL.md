@@ -18,9 +18,10 @@ Whenever creating a new project in any language, scaffold the documentation and 
 <project>/
 ├── leftovers.md
 ├── plans/
-│   ├── architecture.md          # Owner plan (read-only for agents unless asked)
-│   ├── implemented-log.md       # Agent execution log ([IMPLEMENTED] / [IN PROGRESS])
-│   └── decisions.md             # "Measured and decided (do not re-propose)" ledger
+│   ├── architecture.md            # Owner plan (read-only for agents unless asked)
+│   ├── implemented-log.md         # Agent execution log ([IMPLEMENTED] / [IN PROGRESS])
+│   ├── issue_and_new_features.md  # Primary issue & feature tracker (open · in progress · done)
+│   └── decisions.md               # "Measured and decided (do not re-propose)" ledger
 ├── vendor/
 │   └── README.md                # Byte-identical vendoring & patch changelog
 └── .github/
@@ -32,6 +33,7 @@ Whenever creating a new project in any language, scaffold the documentation and 
 1. **Create `plans/`:**
    - `plans/architecture.md` — short header marking it owner-owned.
    - `plans/implemented-log.md` — header explaining `[IMPLEMENTED]` / `[IN PROGRESS]` / `[PLANNED]` / `[REJECTED]` tags and the rule that every shipped item includes a copy-pasteable verification command.
+   - `plans/issue_and_new_features.md` — primary tracker (`open · in progress · done`) with numbered entries recording where each issue was found, what it blocks, priority (`P0`/`P1`/`P2`), decisions, and probe/test results.
    - `plans/decisions.md` — Markdown table: `| Idea | Decision | Evidence / Measurement | Date |`.
 2. **Create `leftovers.md`:** use the `## 0`–`## 7` structure from [`leftovers-handoff`](../leftovers-handoff/SKILL.md), pre-filled with the project's branch/PR rules, hard rules, and empty queue sections.
 3. **Create `.github/pull_request_template.md`:** link the plan section, include a one-line verification command, and tailor the 3 checklist items to the stack (tests/lint pass, no unintended hot-path allocations/regressions, permissive license check on new dependencies).
@@ -43,5 +45,5 @@ Whenever creating a new project in any language, scaffold the documentation and 
 
 ## Completion Criteria
 
-- `leftovers.md`, `plans/{architecture,implemented-log,decisions}.md`, `vendor/README.md`, and `.github/pull_request_template.md` all exist and are non-empty.
+- `leftovers.md`, `plans/{architecture,implemented-log,issue_and_new_features,decisions}.md`, `vendor/README.md`, and `.github/pull_request_template.md` all exist and are non-empty.
 - Stack-appropriate strict linting and test commands are documented in `leftovers.md` (`## 0`) and `.github/pull_request_template.md`.

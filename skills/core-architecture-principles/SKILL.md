@@ -32,6 +32,9 @@ Answer before creating any new crate or package:
 
 ## Modularity Patterns
 
-- **Product features as data:** describe kinds, slots, and rules as validated data so different products configure the engine instead of forking it.
+- **Reuse before writing:** inspect existing core packages, definitions, and shared utilities before building new code.
+- **Host-as-bridge:** keep business/domain logic in framework-free core packages (Rust crates, pure-Python packages, or plain TS modules with zero ORM/web-framework imports); keep Django/web/API models, views, and adapters strictly at the edge.
+- **Single outbound egress & secret hygiene:** route every outbound HTTP/WebSocket call through one shared egress layer (SSRF guard, circuit breaker, timeouts, credential injection) and seal secrets encrypted at rest (e.g., AEAD / AES-GCM). Never scatter raw outbound calls across feature code.
+- **Product features as data & aliases:** describe providers, connectors, operations, kinds, slots, and rules as validated declarative configs instead of per-vendor functions. When renaming or moving public symbols, keep old names as aliases.
 - **Install-on-use subsystems:** avoid runtime branches inside `step()`/`tick()` that pin unused code into binaries or WASM; register optional subsystems only when the host explicitly enables them.
 - **Headless SDKs:** keep SDKs free of CSS and opinionated class names; leave styling to the host application.
