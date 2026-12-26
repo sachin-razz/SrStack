@@ -35,6 +35,13 @@ Before coding any multi-state workflow (interactions, async jobs, retries, circu
    - Convert every violating trace (`S₀ → S₁ → ... → violation`) into a **failing regression test** first (red-before-green), then verify it passes after the fix ([evidence-first verification](../evidence-first-verification/SKILL.md)).
    - Confirm no state or event is orphaned or missing from the diagram ([wiring audit](../wiring-audit/SKILL.md)).
 
+## Complex Systems
+
+- **Orthogonal / parallel sub-states:** split independent concerns into separate sub-machines (e.g., `interaction`, `sync`, `persistence`) instead of one flat combinatorial enum; declare only explicit cross-machine guards.
+- **Races & partial failures:** include duplicate deliveries, out-of-order events, retry arriving *after* cancel, and crash *between* write and ACK as explicit events in TLC/BFS.
+- **Leases, epochs & fencing tokens:** model `lease_expired` and stale-epoch transitions so a slow/paused worker waking up late can never overwrite a newer owner's state.
+- **Differential trace testing:** feed the same random/adversarial event sequences through both the model/BFS oracle and the real implementation, shrinking any mismatch to the shortest failing trace. Keep model bounds small so checks finish fast (e.g., `2` clients, `2` keys, `1` retry).
+
 ## Pairing
 
 - Use [console spike](../console-spike/SKILL.md) to probe a single risky transition or API behavior against the chart before coding.
