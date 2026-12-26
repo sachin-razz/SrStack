@@ -40,7 +40,6 @@ The live console proof applies to both paths. A real local process, file, databa
 | Model multi-state workflows, editors, retries, or lifecycles before coding | [Statechart](../statechart/SKILL.md) |
 | Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
 | Design product flows, onboarding, trust, or UX around human psychology | [Product psychology](../product-psychology/SKILL.md) |
-| Design privacy-safe event tracking or actionable admin dashboards | [Privacy-first analytics](../privacy-first-analytics/SKILL.md) |
 | Ship SEO, OG images, shareable links, or prefilled try-it pages | [SEO and shareability](../seo-and-shareability/SKILL.md) |
 | Plan, record a design decision, or update delivery status | [Plans and decisions log](../plans-and-decisions-log/SKILL.md) |
 | Bound parsers, memory, and hot loops | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) for Rust-specific checks |
