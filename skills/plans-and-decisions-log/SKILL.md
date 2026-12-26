@@ -14,8 +14,9 @@ Keep plans honest and stop future sessions from confusing aspirations with shipp
 
 ## Ownership Separation
 
+- **Plan-first rule:** write a short section in the plan before building non-trivial architectural changes so design, trade-offs, and verification criteria are agreed upfront.
 - **Owner plan files** (e.g., `plans/architecture.md`, `plans/roadmap.md`): treat as read-only unless explicitly asked to edit or commit them.
-- **Agent execution log** (e.g., `plans/implemented-log.md`): record what was actually built, measured, and verified, with commit SHAs and dates.
+- **Agent execution log** (e.g., `plans/implemented-log.md`): record what was actually built, measured, and verified, with commit SHAs, dates, and a copy-pasteable verification command.
 
 ## Explicit Status Tags
 

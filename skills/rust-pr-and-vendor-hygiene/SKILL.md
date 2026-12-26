@@ -37,6 +37,9 @@ strip = true
 - **Small files:** keep source files readable whole (target **< 250 lines** where practical).
 - **Domain-agnostic core:** keep product/UI/domain vocabulary out of low-level engine or library crates.
 - **Red-before-green regression tests:** prove every bug fix's regression test fails before the fix and passes after.
+- **Copy-pasteable proof command:** every shipped item includes a single console command that demonstrates it working.
+- **Explicit breaking-change ledger:** breaking API changes are allowed when justified, provided every break is listed in the item's implementation notes.
+- **Full license-tree probe:** inspect the *entire transitive dependency tree* before adding any new dependency—accept MIT, Apache-2.0, BSD-2/3-Clause, or Zlib; escalate anything else before adopting.
 - **CI gates:** run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, and `cargo deny check licenses sources`.
 - **PR template:** link the plan section, include a one-line verification command, and confirm no heap allocations were added to hot paths and all new dependencies are permissive (MIT, Apache-2.0, BSD-2/3-Clause, Zlib).
 
@@ -51,4 +54,5 @@ When vendoring a third-party crate:
    - **What changed & why**
    - **Guard test / fixture count**
    - **Measured size, allocation, or speed delta**
-4. Schedule a periodic upstream/vendor review in `leftovers.md` (`## 6. Housekeeping`).
+4. **Monthly vendor review:** diff each vendored crate against upstream monthly, cherry-pick intentionally, and record the review in `vendor/README.md`.
+5. **Rename misleading forks:** once a vendored crate diverges from upstream compatibility or format, rename the crate (retaining upstream's license and copyright notice) so its name never implies compatibility it lacks.
