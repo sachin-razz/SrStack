@@ -1,27 +1,29 @@
 ---
 name: blast-radius
 description: >-
-  Trace callers, downstream packages, persisted state/migrations, fallback
-  paths, and public aliases before editing, renaming, deleting, or migrating a
-  shared symbol, schema, or API. Use whenever a change crosses module or
-  contract boundaries.
+  Use when changing, renaming, deleting, or migrating a shared symbol, schema,
+  API, or contract: trace direct and implicit multi-hop breakages, check state
+  and aliases, prove core safety assumptions by running real code, and separate
+  confirmed risks from checked-and-cleared risks.
 ---
 
 # Blast Radius
 
-Map what can break **before** touching shared code, schemas, or contracts.
+Map what can break **before** touching shared code, schemas, or contracts—and **prove** the safety assumptions instead of writing a convincing guess.
 
 ## Steps
 
-1. **Find all references.** Search callers, imports, dynamic/string lookups, CLI flags, config keys, tests, and docs across the repo and sibling consumers.
+1. **Trace direct *and* implicit multi-hop references.**
+   - Search callers, imports, dynamic/string lookups, CLI flags, config keys, tests, and docs across the repo and sibling consumers.
+   - Go beyond symbol grep: check implicit breakages several hops downstream—API JSON shape changes, DB column mismatches, wire-format shifts, feature flags, caches, and background jobs.
 2. **Check persisted state & migrations.** Identify affected DB tables, columns, caches, serialized files, wire formats, and in-flight jobs. Plan a reversible migration (never overload columns or skip migrations silently).
 3. **Protect compatibility & fallbacks.** Keep old public names as aliases when renaming or moving. Preserve working fallback behavior instead of deleting it to silence an error.
-4. **Define the verification set.** Pick one test/command per affected boundary—plus one **neighboring behavior that must NOT change**—before editing.
-5. **Confirm rollback path.** State how to revert safely if the change fails after deploy.
+4. **Prove core safety assumptions with real code.** Do not rely on prose reasoning alone—isolate each critical assumption (e.g., "old payload still parses", "feature flag off preserves behavior") and run a small test, probe, or command confirming it ([evidence-first verification](../evidence-first-verification/SKILL.md)).
+5. **Define the verification set & rollback path.** Pick one check per affected boundary—plus one **neighboring behavior that must NOT change**—and state how to revert safely if the change fails after deploy.
 
 ## Output Format
 
-- **Direct callers & consumers:** exact paths
-- **State / contract impact:** migrations, wire format, aliases
-- **Must-not-break check:** neighboring behavior to verify
-- **Rollback plan:** 1–2 lines
+- **Confirmed risks** (`file:line` + failure mode + mitigation)
+- **Checked & cleared** (`file:line` + command/output that proved it safe)
+- **State / contract impact:** migrations, wire format, aliases, multi-hop consumers
+- **Must-not-break check & rollback plan:** 1–2 lines each
