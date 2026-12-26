@@ -9,6 +9,7 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 | Skill | Scope | What it does |
 |---|---|---|
 | [`srstack-mode`](skills/srstack-mode/SKILL.md) | Any | **Entry-point router:** directs each phase (bootstrap, design, plan, build, verify, adversarial diff check, handoff) to the right SrStack skill(s) without loading everything at once. |
+| [`our-way`](skills/our-way/SKILL.md) | Any | **4-pillar ethos:** packages not copies (framework as bridge), data over code through one guarded pipeline, fix root causes with live proof (never delete fallbacks or guess), and track everything in `plans/` in tight verified loops. |
 | [`project-bootstrap`](skills/project-bootstrap/SKILL.md) | Any | Scaffold any new project (Rust, TS/JS, Python, Go, or mixed) with `plans/`, `leftovers.md`, `vendor/README.md`, `.github/pull_request_template.md`, and stack lint defaults. |
 | [`core-architecture-principles`](skills/core-architecture-principles/SKILL.md) | Any | Apply the 7 core design principles, 4-question creed check, reuse-before-writing, host-as-bridge cores, single outbound egress/SSRF & secret hygiene, data-driven features with aliases, install-on-use subsystems, and headless SDK boundaries. |
 | [`ui-architecture`](skills/ui-architecture/SKILL.md) | Any | Separate headless behavior from host-owned styling/tokens, compose via opt-in parts, lazy-load heavy views, and optionally publish copy-in recipes for multi-app reuse (no CLI required). |

@@ -16,6 +16,7 @@ Route each phase of work to the matching `SrStack` skill. Load only the skills t
 
 | Task / Trigger | Load Skill |
 |---|---|
+| Quick alignment check on our 4 core engineering pillars | [`our-way`](../our-way/SKILL.md) |
 | Starting or initializing a new repo (any language) | [`project-bootstrap`](../project-bootstrap/SKILL.md) |
 | Designing a new crate, package, service, or API boundary | [`core-architecture-principles`](../core-architecture-principles/SKILL.md) |
 | Designing or building UI components, apps, design systems, or SDKs | [`ui-architecture`](../ui-architecture/SKILL.md) |
