@@ -24,3 +24,8 @@ Before coding any multi-state workflow (interactions, async jobs, retries, circu
 5. **Prove transitions and wiring.**
    - Test both **valid** transitions and **invalid/duplicate** events through the real state-machine entry point ([evidence-first verification](../evidence-first-verification/SKILL.md)).
    - Confirm no state or event is orphaned/dead ([wiring audit](../wiring-audit/SKILL.md)).
+
+## Pairing
+
+- Use [console spike](../console-spike/SKILL.md) to probe a single risky transition or API behavior against the chart before coding.
+- Use [idea simulation](../idea-simulation/SKILL.md) to run the same sequence of valid, duplicate, and invalid events across 2–3 competing implementations and promote the winner.
