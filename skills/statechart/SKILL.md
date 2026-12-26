@@ -35,6 +35,22 @@ Before coding any multi-state workflow (interactions, async jobs, retries, circu
    - Convert every violating trace (`S₀ → S₁ → ... → violation`) into a **failing regression test** first (red-before-green), then verify it passes after the fix ([evidence-first verification](../evidence-first-verification/SKILL.md)).
    - Confirm no state or event is orphaned or missing from the diagram ([wiring audit](../wiring-audit/SKILL.md)).
 
+## Formal Verification Guide (TLA+ vs. Lean 4 vs. BFS)
+
+Pick the tool that matches the question—do not reach for all three on a simple UI form:
+
+| Tool | Best for | Key output |
+|---|---|---|
+| **Bounded BFS (`research/`)** | Quick finite check with zero extra installs | Shortest counterexample path over reachable `(state, event)` pairs |
+| **TLA+ / TLC** | Concurrent/distributed races, message reordering, retries | Shortest counterexample trace (`S₀ → S₁ → ... → violation`) |
+| **Lean 4** | **Unbounded** proofs (all `n` clients, all sequence lengths), impossible states, executable spec | Kernel-checked proof with **zero `sorry` / `admit`** |
+
+When using **Lean 4**:
+1. **Model `State` and `Event` as `inductive` types** and define `def step (s : State) (e : Event) : State` (or `Option State` for rejected invalid moves) as a pure computable function.
+2. **Test traces with `#eval`** so the same `step` function drives both simulation and proofs (zero spec-to-simulator drift).
+3. **Define `inductive Reachable : State → Prop`** (`init` + `next` constructors) and prove invariants by induction—proving impossible states (`¬ Reachable badState`), idempotency (`step (step s e) e = step s e`), monotonicity (e.g., epoch/fence never decreases), and termination/bounded retries via a decreasing measure.
+4. **No fake proofs:** forbid `sorry`, `admit`, and unreviewed axioms. Run `lean <file>.lean` or `lake build` fresh and report exit code (plus `#print axioms <theorem>` for critical theorems).
+
 ## Complex Systems
 
 - **Orthogonal / parallel sub-states:** split independent concerns into separate sub-machines (e.g., `interaction`, `sync`, `persistence`) instead of one flat combinatorial enum; declare only explicit cross-machine guards.
