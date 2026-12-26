@@ -50,6 +50,7 @@ When using **Lean 4**:
 2. **Test traces with `#eval`** so the same `step` function drives both simulation and proofs (zero spec-to-simulator drift).
 3. **Define `inductive Reachable : State → Prop`** (`init` + `next` constructors) and prove invariants by induction—proving impossible states (`¬ Reachable badState`), idempotency (`step (step s e) e = step s e`), monotonicity (e.g., epoch/fence never decreases), and termination/bounded retries via a decreasing measure.
 4. **No fake proofs:** forbid `sorry`, `admit`, and unreviewed axioms. Run `lean <file>.lean` or `lake build` fresh and report exit code (plus `#print axioms <theorem>` for critical theorems).
+5. **Lean-first → Rust + Kani (optional pipeline for critical cores):** prove the pure design in Lean 4 first, implement the fast, bounded, safe production version under [firmware rules](../firmware-rules/SKILL.md) / [Rust firmware rules](../rust-firmware-rules/SKILL.md), replay Lean `#eval` traces through Rust to prevent drift, and run **Kani** (`#[kani::proof]`) on the real Rust code to catch panics, overflows, and out-of-bounds indexing. (Only add **Aeneas** later if the stabilized core warrants direct MIR-to-Lean proof.)
 
 ## Complex Systems
 
