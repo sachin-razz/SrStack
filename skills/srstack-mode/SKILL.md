@@ -29,9 +29,9 @@ Route each phase of work to the matching `SrStack` skill. Load only the skills t
 
 ## Default Lifecycle Flow
 
-1. **Orient:** read `leftovers.md` and `plans/issue_and_new_features.md` if present; otherwise offer [`project-bootstrap`](../project-bootstrap/SKILL.md).
+1. **Orient:** read `leftovers.md`, `plans/issue_and_new_features.md` (if present), and recent `git log` commits to understand real repo state; otherwise offer [`project-bootstrap`](../project-bootstrap/SKILL.md).
 2. **Design (plan-first):** apply [`core-architecture-principles`](../core-architecture-principles/SKILL.md) and write the plan/decision entry before coding non-trivial changes.
-3. **Build:** apply [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md) on decoders/hot paths and reuse existing core code before writing new code.
-4. **Verify:** run [`evidence-first-verification`](../evidence-first-verification/SKILL.md) (and [`rust-bench-audit`](../rust-bench-audit/SKILL.md) if making any performance or size claim).
+3. **Build:** apply [`firmware-rules`](../firmware-rules/SKILL.md) (Rust: [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md)) on decoders/hot paths and reuse existing core code before writing new code.
+4. **Verify:** run [`evidence-first-verification`](../evidence-first-verification/SKILL.md) (and [`bench-audit`](../bench-audit/SKILL.md), Rust: [`rust-bench-audit`](../rust-bench-audit/SKILL.md), if making any performance or size claim).
 5. **Adversarial diff check:** before finalizing a non-trivial diff, try to break your own change—check untrusted-input bounds, error/OOM paths, hot-path allocations, outbound egress/SSRF/secret handling, missing regression tests, and unrelated edits outside task scope.
 6. **Hand off:** make selective task-scoped commits (leave push/tags to the owner unless asked) and update `leftovers.md` and `plans/issue_and_new_features.md`.

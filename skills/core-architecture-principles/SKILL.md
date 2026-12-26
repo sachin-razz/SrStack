@@ -34,7 +34,11 @@ Answer before creating any new crate or package:
 
 - **Reuse before writing:** inspect existing core packages, definitions, and shared utilities before building new code.
 - **Host-as-bridge:** keep business/domain logic in framework-free core packages (Rust crates, pure-Python packages, or plain TS modules with zero ORM/web-framework imports); keep Django/web/API models, views, and adapters strictly at the edge.
+- **Decouple at the service layer, not the schema:** keep ForeignKeys, indexes, and tenant isolation intact; achieve portability in pure service classes instead of loosening schemas with dynamic resolvers or `GenericForeignKey`s.
+- **Ports, not leftovers:** when extracting a pluggable module, move every feature and turn host model imports into ports; a host without a port disables the feature cleanly rather than failing.
+- **Cost as a first-class constraint:** gate paid/streaming APIs (e.g., VAD before STT), prefer cheaper models when quality holds, verify billed usage live, and present cost vs. latency trade-offs side by side.
 - **Single outbound egress & secret hygiene:** route every outbound HTTP/WebSocket call through one shared egress layer (SSRF guard, circuit breaker, timeouts, credential injection) and seal secrets encrypted at rest (e.g., AEAD / AES-GCM). Never scatter raw outbound calls across feature code.
 - **Product features as data & aliases:** describe providers, connectors, operations, kinds, slots, and rules as validated declarative configs instead of per-vendor functions. When renaming or moving public symbols, keep old names as aliases.
+- **Real parsers/AST over brittle regex:** for structured syntax, expressions, or templates, use a proper parser/AST instead of growing regex chains; migrate callers onto the parser before removing the old regex.
 - **Install-on-use subsystems:** avoid runtime branches inside `step()`/`tick()` that pin unused code into binaries or WASM; register optional subsystems only when the host explicitly enables them.
 - **Headless SDKs:** keep SDKs free of CSS and opinionated class names; leave styling to the host application.

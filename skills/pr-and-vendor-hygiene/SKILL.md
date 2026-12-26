@@ -14,6 +14,13 @@ Keep repositories small, auditable, legally clean, and safe to fork or vendor. F
 
 ## Coding & PR Discipline
 
+- **One running PR per line of work:** branch before editing (never commit straight to `main`) and keep pushing commits to the existing open PR instead of opening a new PR per commit.
+- **Announce removals, not just additions:** when revising a plan or PR on review feedback, explicitly list what was dropped and why—diff successive versions instead of answering from memory.
+- **Committed schema migrations, never `db:push`:** generate the migration, read the SQL (drops, type changes, `NOT NULL` without default), then run migrate; prove risky migrations on a scratch DB first.
+- **Safe local git & Python tooling:** in scripts or test fixtures that run `git commit`, pass `-c commit.gpgsign=false -c tag.gpgsign=false -c gpg.program=false` (and `GIT_TERMINAL_PROMPT=0`) so Pinentry never spams passphrase dialogs. For Python, use `uv run --with <pkg>` or `uv venv`—never global `pip install`.
+- **Port real code, never guess patterns:** when porting a library or upstream feature, read and port the actual implementation—do not infer behavior from filenames or "recreate the pattern."
+- **Never publish privately owned code/packages:** do not push proprietary packages to PyPI/npm or publish repos publicly without explicit owner approval.
+- **No emojis in code, docs, or deliverables:** keep engineering output plain and professional.
 - **Small files:** keep source files readable whole (target **< 250 lines** where practical).
 - **Domain-agnostic core:** keep product/UI/domain vocabulary out of low-level engine or library packages.
 - **Red-before-green regression tests:** prove every bug fix's regression test fails before the fix and passes after.

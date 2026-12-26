@@ -19,7 +19,9 @@ Keep UI logic, domain flavor, and visual styling cleanly separated so components
 3. **Composable, opt-in parts.** Build small primitives that compose via slots/children and opt-in features instead of monolithic components with dozens of boolean props.
 4. **Domain-agnostic primitives, flavored views.** Keep low-level primitives free of product-specific labels and workflows; apply product copy, icons, and styling in app-level views and templates.
 5. **Lazy-load heavy views.** Code-split complex editors, charts, or node types on demand with clean fallback/empty states so initial load stays fast.
-6. **Optional (multi-app only): copy-in recipe registry.** Only when sharing UI across multiple apps or external consumers, publish copy-into-project recipes (editable host-owned source) instead of locking consumers into opaque, pre-styled packages.
+6. **Stay inside the existing design system.** Build new screens, modals, and error states from tokens and patterns already in the project's design files; ask before importing outside references.
+7. **Build real variants for open visual choices.** When a visual direction is undecided, build real side-by-side pages on shared data and logic (cheap to delete the losers) instead of asking the user to pick from text descriptions.
+8. **Optional (multi-app only): copy-in recipe registry.** Only when sharing UI across multiple apps or external consumers, publish copy-into-project recipes (editable host-owned source) instead of locking consumers into opaque, pre-styled packages.
 
 ## Anti-Patterns to Avoid
 
