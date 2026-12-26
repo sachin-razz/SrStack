@@ -1,6 +1,6 @@
 # SrStack
 
-Opinionated, battle-tested **agent skills** and markdown templates for high-rigor **Rust** engineering and multi-session AI-assisted development.
+Opinionated, battle-tested **agent skills** and markdown templates for high-rigor **software engineering** (any language, plus dedicated Rust companions) and multi-session AI-assisted development.
 
 Every skill follows the `SKILL.md` progressive-disclosure format (compatible with Antigravity, Claude Code, Codex, and other agent harnesses).
 
