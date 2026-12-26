@@ -39,6 +39,10 @@ The live console proof applies to both paths. A real local process, file, databa
 | Measure speed, FPS, startup, allocations, or size | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) for Rust or WASM tooling |
 | Test a feature's implementation approach before building (propose alternatives if it fails) | [Console spike](../console-spike/SKILL.md) |
 | Simulate and compare 2–3 competing ideas before building | [Idea simulation](../idea-simulation/SKILL.md) |
+| Trace callers, state/migrations, aliases, and rollback before changing shared code | [Blast radius](../blast-radius/SKILL.md) |
+| Port an external library or feature in-tree (license first, 1:1 parity then upgrade) | [Clean-room porting](../clean-room-porting/SKILL.md) |
+| Check if new subsystems have real callers, no stubs, and ground-truth output | [Wiring audit](../wiring-audit/SKILL.md) |
+| Adversarially try to break your own diff before commit or PR | [Interrogate diff](../interrogate-diff/SKILL.md) |
 | Diagnose, reproduce, and verify behavior | [Evidence-first verification](../evidence-first-verification/SKILL.md) |
 | Handle commits, PRs, dependencies, or vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
 | Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |

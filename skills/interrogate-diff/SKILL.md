@@ -1,0 +1,26 @@
+---
+name: interrogate-diff
+description: >-
+  Run an adversarial self-review on a diff before committing or opening a PR:
+  actively try to break bounds, error/OOM/cleanup paths, hot-path allocations,
+  egress/SSRF/secret leaks, unwired stubs, missing regression tests, and
+  out-of-scope edits. Use before finalizing any non-trivial change.
+---
+
+# Interrogate Diff
+
+Switch hats from author to hostile reviewer. **Try to break your own diff** before committing or opening a PR.
+
+## Attack Checklist
+
+1. **Scope & removals.** Are all edits strictly tied to the task? Did any line, fallback, or working behavior get deleted silently? Call out every intentional removal and its reason.
+2. **Untrusted input & bounds.** What happens with empty, huge, truncated, duplicate, malformed, or hostile inputs? Are allocations and work bounded?
+3. **Errors, OOM & cleanup.** Any swallowed exceptions, `unwrap()`/`expect()`, panics, leaked temp files, orphaned child processes, or unclosed connections?
+4. **Hot-path cost.** Any accidental heap allocations, O(n²) loops, N+1 queries, or blocking calls inside render/tick/request loops?
+5. **Secrets, egress & safety.** Any plaintext API keys/tokens in diffs, prompts, or logs? Any raw outbound URL calls bypassing the shared egress/SSRF guard?
+6. **Wiring & stubs.** Does every new helper/module have a real production caller ([wiring audit](../wiring-audit/SKILL.md))? Any placeholder returns?
+7. **Tests & proof.** Does a focused regression test fail without the fix and pass with it? Do you have live console proof ([evidence-first verification](../evidence-first-verification/SKILL.md))?
+
+## Output Format
+
+List only real findings sorted by severity (`High` / `Medium` / `Low`) with `file:line`, failure mode, and exact fix—or state explicitly what was checked and remained clean.
