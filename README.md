@@ -29,7 +29,21 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 
 ## Install
 
-Copy any skill folder into your project or global skills directory:
+With `npx` (zero dependencies, straight from GitHub):
+
+```bash
+# Project-local (./.agents/skills)
+npx github:sachin-razz/SrStack
+
+# Global (~/.agents/skills)
+npx github:sachin-razz/SrStack --global
+
+# Install specific skills or list all
+npx github:sachin-razz/SrStack --list
+npx github:sachin-razz/SrStack --skill srstack-mode,project-bootstrap
+```
+
+Or copy manually:
 
 ```bash
 # Project-local (checked into git for your team)
