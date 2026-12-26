@@ -8,7 +8,7 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 
 | Skill | What it does |
 |---|---|
-| [`rust-project-bootstrap`](skills/rust-project-bootstrap/SKILL.md) | Scaffold a new project with `plans/`, `leftovers.md`, `vendor/README.md`, `.github/pull_request_template.md`, and Rust workspace lint defaults. |
+| [`project-bootstrap`](skills/project-bootstrap/SKILL.md) | Scaffold any new project (Rust, TS/JS, Python, Go, or mixed) with `plans/`, `leftovers.md`, `vendor/README.md`, `.github/pull_request_template.md`, and stack lint defaults. |
 | [`core-architecture-principles`](skills/core-architecture-principles/SKILL.md) | Apply the 7 core design principles, 4-question creed check, data-driven features, install-on-use subsystems, and headless SDK boundaries. |
 | [`rust-firmware-rules`](skills/rust-firmware-rules/SKILL.md) | Firmware-style discipline for Rust: bounded memory, paged growth, buffer reuse, input budgets, error-not-panic decoders, thresholded data structures, `GlobalAlloc` tests, and anti-dogma profiling guardrails. |
 | [`rust-bench-audit`](skills/rust-bench-audit/SKILL.md) | Audit or design honest Rust/WASM benchmarks: timing boundaries matching the claim, warmup, `black_box`, allocation tracking, tail percentiles, correctness assertions, and drift-free measurement tags. |
