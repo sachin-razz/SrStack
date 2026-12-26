@@ -8,6 +8,7 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 
 | Skill | What it does |
 |---|---|
+| [`srstack-mode`](skills/srstack-mode/SKILL.md) | **Entry-point router:** directs each phase (bootstrap, design, plan, build, verify, adversarial diff check, handoff) to the right SrStack skill(s) without loading everything at once. |
 | [`project-bootstrap`](skills/project-bootstrap/SKILL.md) | Scaffold any new project (Rust, TS/JS, Python, Go, or mixed) with `plans/`, `leftovers.md`, `vendor/README.md`, `.github/pull_request_template.md`, and stack lint defaults. |
 | [`core-architecture-principles`](skills/core-architecture-principles/SKILL.md) | Apply the 7 core design principles, 4-question creed check, reuse-before-writing, host-as-bridge cores, single outbound egress/SSRF & secret hygiene, data-driven features with aliases, install-on-use subsystems, and headless SDK boundaries. |
 | [`evidence-first-verification`](skills/evidence-first-verification/SKILL.md) | Verify facts against live files/docs/probes, test against realistic state, keep editable installs without gratuitous version bumps, and make selective task-scoped commits. |
