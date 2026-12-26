@@ -30,7 +30,7 @@ Whenever creating a new project in any language, scaffold the documentation and 
 
 ## Steps
 
-0. **Fast path:** if `npx` is available, run `npx github:sachin-razz/SrStack init` (never overwrites existing files) to copy the starter files from [`templates/`](../../templates/). Otherwise create them manually as below.
+0. **Optional initializer.** If the task calls for the upstream SrStack initializer, inspect its available version and intended writes before running `npx github:sachin-razz/SrStack init`. The local scaffold below works independently.
 
 1. **Create `plans/`:**
    - `plans/architecture.md` — short header marking it owner-owned.
@@ -39,11 +39,11 @@ Whenever creating a new project in any language, scaffold the documentation and 
    - `plans/decisions.md` — Markdown table: `| Idea | Decision | Evidence / Measurement | Date |`.
 2. **Create `leftovers.md`:** use the `## 0`–`## 7` structure from [`leftovers-handoff`](../leftovers-handoff/SKILL.md), pre-filled with the project's branch/PR rules, hard rules, and empty queue sections.
 3. **Create `.github/pull_request_template.md`:** link the plan section, include a one-line verification command, and tailor the 3 checklist items to the stack (tests/lint pass, no unintended hot-path allocations/regressions, permissive license check on new dependencies).
-4. **Create `vendor/README.md`:** placeholder header explaining the byte-identical first commit rule, fixture guard, dated patch entries, and monthly upstream review schedule.
+4. **Create `vendor/README.md`.** Link the ledger format in [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md).
 5. **Apply stack defaults:**
    - **Rust:** add `[workspace.lints.rust]`, `[workspace.lints.clippy]`, and `[profile.release]` blocks from [`rust-pr-and-vendor-hygiene`](../rust-pr-and-vendor-hygiene/SKILL.md).
    - **TypeScript/JS, Python, Go, or other:** enable strict typechecking/linting in the project's native config (`tsconfig.json`, `pyproject.toml`, `golangci-lint`, etc.) and wire format + lint + test + license-check commands into CI and the PR template.
-6. **Verify:** list the created files, confirm `git status` is clean of secrets/temp files, and run one copy-pasteable check command (e.g., `ls -la plans vendor .github leftovers.md` plus the stack's check command such as `cargo check`, `pnpm typecheck`, or `pytest`).
+6. **Verify.** Check the scaffold and run the smallest build or test command that exercises the initialized project. Report the command and result using [evidence-first verification](../evidence-first-verification/SKILL.md).
 
 ## Completion Criteria
 

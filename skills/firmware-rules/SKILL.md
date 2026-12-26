@@ -10,7 +10,7 @@ description: >-
 
 # Firmware Rules (Any Language)
 
-Build decoders and hot paths like firmware: every rule below is backed by a profile or a test, or it is a wish. For Rust-specific `GlobalAlloc` test patterns and `unsafe` rules, see [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md).
+Apply these rules where the task touches resource bounds or a hot path. Use the existing workload or a focused test to check the affected invariant. For Rust-specific `GlobalAlloc` test patterns and `unsafe` rules, see [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md).
 
 ## Core Rules
 
@@ -21,9 +21,9 @@ Build decoders and hot paths like firmware: every rule below is backed by a prof
 5. **Paged growth over geometric doubling.** For large contiguous buffers or columnar stores (especially under 32-bit/WASM limits), prefer fixed-size pages plus a small page table so growth copies nothing and avoids 3× transient memory spikes.
 6. **Simple first, hash-DoS-safe past threshold.** Use a linear scan over a flat buffer for tiny collections (e.g., `<= 32` keys); switch to a keyed/randomized hash map past the threshold to avoid quadratic collision attacks.
 7. **Bounded work per tick.** Slice heavy background work (decoding, indexing, state integration) into fixed per-frame or per-tick chunks instead of stalling one frame/request.
-8. **Zero allocations per hot tick.** Hot render, drag, pan, or tight loop paths mutate existing buffers in place. Prove it with your language's allocation counter.
+8. **Allocation-free hot ticks.** When the path promises zero allocations, mutate existing buffers in place and verify the promise with an allocation counter.
 9. **Cull before you optimize.** Algorithmic wins (spatial culling, sweep-and-prune, typed records instead of key lookups, view-first loading) beat micro-tuning by orders of magnitude.
-10. **Measure first, prove it.** Profile, fix the single top hotspot, measure again, and keep the regression test.
+10. **Measure before optimizing.** Profile the actual path, fix the biggest measured cost, and repeat the measurement using [benchmark audit](../bench-audit/SKILL.md).
 
 ## Anti-Dogma Checks
 

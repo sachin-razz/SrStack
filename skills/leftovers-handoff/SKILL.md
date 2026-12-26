@@ -10,7 +10,7 @@ description: >-
 
 # Leftovers Handoff (`leftovers.md`)
 
-Keep one `leftovers.md` at the repository root as the live handoff between sessions. Update it at the end of any substantial session so the next agent starts with exact ground truth instead of guesswork.
+Keep one `leftovers.md` at the repository root as the live handoff between sessions. Update it when substantial work changes the resume point or the repository requests an update. Routine fixes with no follow-up can close with their verification result in the response. Keep durable design decisions and delivery records in [plans and decisions](../plans-and-decisions-log/SKILL.md).
 
 ## Required Sections
 
@@ -49,6 +49,6 @@ Keep one `leftovers.md` at the repository root as the live handoff between sessi
 ## Update Rules
 
 - **Verify before recording.** Confirm file paths, commit SHAs, and artifact sizes on disk before writing them into `## 0`.
-- **Keep numbers dated and reproducible.** Pair every number with the command that produced it and the commit/hardware context.
+- **Link durable evidence.** Point to the existing verification or benchmark record for measurements. Keep the handoff focused on the number and context needed to resume.
 - **Prune completed work.** Move finished items to git history / implementation notes rather than letting `leftovers.md` accumulate sediment.
 - **Run a transcript sweep** after long multi-session pushes to catch forgotten requests and move them into `## 3` or `## 4`.

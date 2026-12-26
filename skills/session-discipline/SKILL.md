@@ -1,28 +1,12 @@
 ---
 name: session-discipline
-description: >-
-  Enforce focused build sessions: one milestone per session, separate Q&A from
-  coding sessions, capture mid-task ideas in leftovers.md/ISSUES.md without
-  derailing, and end every session clean with passing tests and no leaked
-  secrets. Use when starting, running, or closing an implementation session.
+description: Keep a build session within its active milestone, preserve unrelated work, and clean up the resources it starts.
 ---
 
 # Session Discipline
 
-Keep implementation sessions tight, single-goal, and clean from start to handoff.
-
-## Rules
-
-1. **One milestone per build session.** Pick one concrete deliverable from your tracker (`ISSUES.md` or `plans/issue_and_new_features.md`), finish it, verify it, and commit before starting the next. Stay on the active milestone—no mid-implementation pivots.
-2. **Separate Q&A from build sessions.** Keep architecture exploration, brainstorming, and deep research out of active coding sessions. During Q&A, planning, or review, stay read-only—do not edit code without explicit permission.
-3. **Capture, don't derail.** When a new idea, port, or optimization appears mid-task, drop a one-line entry into `leftovers.md` or `ISSUES.md` and return immediately to the active milestone.
-4. **End every session clean.** Commit or stash working changes, run the project test suite (e.g., `cargo test`, `pytest`, `pnpm test`), close leaked ports and background shells, and update the **Where we stopped / Next step** section in `leftovers.md`.
-5. **Protect scope and secrets.** Never commit secrets or unrequested changes outside the task scope.
-6. **Protect the live dev server and browser.** Never kill a port with bare `lsof -ti tcp:<port> | xargs kill`—always filter with `-sTCP:LISTEN` so open browser tabs are not killed. Do not stop a running dev server for production builds; build into a separate directory (e.g., `NEXT_DIST_DIR=.next-build`) or ask first.
-7. **Search transcripts before re-designing.** If the user says they already explained a requirement or vision, grep prior session transcripts for their own words before proposing a new design.
-
-## Companion Skills (During the Build)
-
-- **Before optimizing:** measure before/after numbers (latency, byte sizes, pass/catch rates) using [`bench-audit`](../bench-audit/SKILL.md).
-- **On hot paths & untrusted IPC/wire input:** apply [`firmware-rules`](../firmware-rules/SKILL.md) (Rust: explicit errors with `thiserror`/`anyhow`, no panics, zero unnecessary allocations in per-turn loops).
-- **With every bug fix or invariant:** add a regression test that fails without the fix ([`pr-and-vendor-hygiene`](../pr-and-vendor-hygiene/SKILL.md)).
+- Work toward the active milestone or requested fix. Capture a deferred idea in the existing tracker or handoff only when it matters to a future session. Continue the active work.
+- Respect the requested mode. Answer and inspect during Q&A or review. Edit when the user asks for an implementation or correction. When the user points to a prior decision, check the relevant records before redesigning it.
+- Keep unrelated edits and secrets outside the diff. Clean up the temporary files, child processes, and ports started by this task. Before stopping a listener, verify its PID, ownership, and listening state (e.g., `lsof -ti tcp:<port> -sTCP:LISTEN`—never bare `lsof -ti tcp:<port> | xargs kill`). Preserve existing dev servers and browser connections; use a separate build output directory (e.g., `NEXT_DIST_DIR=.next-build`) when a build would disrupt a running server.
+- Use [evidence-first verification](../evidence-first-verification/SKILL.md) for proof and [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md) for any authorized Git or PR work.
+- Use [plans and decisions](../plans-and-decisions-log/SKILL.md) for durable design and delivery records. Use [leftovers handoff](../leftovers-handoff/SKILL.md) when another session needs a resume point or the project requires an update.
