@@ -1,6 +1,6 @@
 # SrStack
 
-Opinionated, battle-tested **agent skills** and markdown templates for high-rigor **software engineering** (any language, plus dedicated Rust companions) and multi-session AI-assisted development.
+Opinionated **agent skills** and markdown templates for high-rigor **software engineering** (any language, plus dedicated Rust companions) and multi-session AI-assisted development.
 
 Every skill follows the `SKILL.md` progressive-disclosure format (compatible with Antigravity, Claude Code, Codex, and other agent harnesses).
 
@@ -41,18 +41,25 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 With `npx` (zero dependencies, straight from GitHub):
 
 ```bash
-# Install skills project-local (./.agents/skills)
+# Install skills project-local (./.agents/skills; skips existing folders)
 npx github:sachin-razz/SrStack
+
+# Install for Claude Code (./.claude/skills or ~/.claude/skills)
+npx github:sachin-razz/SrStack --claude
+npx github:sachin-razz/SrStack --claude --global
 
 # Install skills globally (~/.agents/skills)
 npx github:sachin-razz/SrStack --global
 
+# Overwrite existing skill folders explicitly
+npx github:sachin-razz/SrStack --force
+
 # Scaffold plans/, leftovers.md, vendor/README.md, and PR template (never overwrites)
 npx github:sachin-razz/SrStack init
 
-# List or pick specific skills
+# List or pick specific skills (add --with-deps to follow linked skills)
 npx github:sachin-razz/SrStack --list
-npx github:sachin-razz/SrStack --skill srstack-mode,project-bootstrap
+npx github:sachin-razz/SrStack --skill srstack-mode,project-bootstrap --with-deps
 ```
 
 Or copy manually:

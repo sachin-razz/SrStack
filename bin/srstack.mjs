@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,8 +29,11 @@ Commands:
 
 Options:
   --list            List available skills
-  --global, -g      Install into ~/.agents/skills instead of ./.agents/skills
-  --skill <name>    Install only a single skill (repeatable via comma: a,b)
+  --global, -g      Install globally instead of into the current project
+  --claude          Target Claude Code folder (.claude/skills or ~/.claude/skills)
+  --skill <name>    Install specific skill(s), comma-separated (e.g. a,b)
+  --with-deps       Include linked companion skills when using --skill
+  --force           Overwrite existing skill folders (default: skip existing)
   --dest <dir>      Target directory (for skills or init)
   --help, -h        Show this help`);
   process.exit(0);
@@ -75,8 +78,17 @@ if (has('--list')) {
   process.exit(0);
 }
 
+function linkedDeps(skillName) {
+  const text = readFileSync(join(skillsDir, skillName, 'SKILL.md'), 'utf8');
+  const deps = new Set();
+  for (const m of text.matchAll(/\]\(\.\.\/([^/)]+)\/SKILL\.md\)/g)) {
+    if (available.includes(m[1]) && m[1] !== skillName) deps.add(m[1]);
+  }
+  return [...deps];
+}
+
 const requested = valueOf('--skill');
-const selected = requested
+let selected = requested
   ? requested.split(',').map((s) => s.trim()).filter(Boolean)
   : available;
 
@@ -86,18 +98,60 @@ if (unknown.length > 0) {
   process.exit(1);
 }
 
+if (requested && has('--with-deps')) {
+  const seen = new Set(selected);
+  const queue = [...selected];
+  while (queue.length > 0) {
+    const cur = queue.pop();
+    for (const dep of linkedDeps(cur)) {
+      if (!seen.has(dep)) {
+        seen.add(dep);
+        queue.push(dep);
+      }
+    }
+  }
+  selected = [...seen].sort();
+}
+
+const folder = has('--claude') ? '.claude' : '.agents';
 const customDest = valueOf('--dest');
 const dest = customDest
   ? resolve(customDest)
   : has('--global') || has('-g')
-    ? join(homedir(), '.agents', 'skills')
-    : join(process.cwd(), '.agents', 'skills');
+    ? join(homedir(), folder, 'skills')
+    : join(process.cwd(), folder, 'skills');
+
+const force = has('--force');
+const installed = [];
+const skipped = [];
 
 mkdirSync(dest, { recursive: true });
 for (const name of selected) {
-  cpSync(join(skillsDir, name), join(dest, name), { recursive: true, force: true });
+  const out = join(dest, name);
+  if (existsSync(out) && !force) {
+    skipped.push(name);
+    continue;
+  }
+  cpSync(join(skillsDir, name), out, { recursive: true, force: true });
+  installed.push(name);
 }
 
-console.log(`Installed ${selected.length} SrStack skill(s) into ${dest}:`);
-for (const name of selected) console.log(`  - ${name}`);
+console.log(`SrStack skills in ${dest}:`);
+for (const name of installed) console.log(`  + ${name}`);
+for (const name of skipped) console.log(`  = ${name} (kept existing; pass --force to overwrite)`);
+
+if (requested) {
+  const present = new Set([...selected, ...available.filter((n) => existsSync(join(dest, n)))]);
+  const missing = new Set();
+  for (const name of selected) {
+    for (const dep of linkedDeps(name)) {
+      if (!present.has(dep)) missing.add(dep);
+    }
+  }
+  if (missing.size > 0) {
+    console.warn(`\nWarning: missing linked skill(s): ${[...missing].sort().join(', ')}`);
+    console.warn('Re-run with --with-deps to install linked skills as well.');
+  }
+}
+
 console.log('\nTip: start with the `srstack-mode` router skill.');

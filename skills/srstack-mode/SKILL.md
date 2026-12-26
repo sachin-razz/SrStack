@@ -1,6 +1,10 @@
 ---
 name: srstack-mode
-description: Pick SrStack's fast or full workflow, then load only the specialist skills needed for the task.
+description: >-
+  Entry-point router that picks SrStack's fast or full workflow and loads only
+  the specialist skills needed. Use when starting a project, planning or
+  building a feature, fixing a bug, porting code, auditing benchmarks/wiring,
+  reviewing a diff, or handing off a session.
 ---
 
 # SrStack Mode

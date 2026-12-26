@@ -18,7 +18,7 @@ Four rules that keep a codebase modular, secure, honest, and easy to evolve acro
 - Details: [`core-architecture-principles`](../core-architecture-principles/SKILL.md).
 
 ## 2. Data over code, through one pipeline
-- Add new providers, connectors, voices, personas, or payment rails as declarative rows/configs—never per-vendor `if`/`elif` trees or ad-hoc HTTP clients.
+- Add new providers, connectors, integrations, channels, or backends as declarative rows/configs—never per-vendor `if`/`elif` trees or ad-hoc HTTP clients.
 - Route outbound service integrations through a shared egress pipeline. Apply SSRF protection, timeouts, circuit breakers, and credential injection where relevant. Seal secrets at rest and keep tokens out of user-facing output.
 
 ## 3. Fix the cause with proof, never delete or guess

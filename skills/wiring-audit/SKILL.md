@@ -28,7 +28,7 @@ Code that compiles, returns HTTP 200, and passes happy-path tests can still have
 When auditing a port or major service against a reference implementation, score each function across these 8 dimensions:
 
 1. **AST statement & branch depth.** Compare executable statement count (excluding blanks/comments/docstrings) and branching factor (`if`/`for`/`while`/`try`/`match`). Sharp drop (e.g., ref `>= 4` branches → port `<= 1`) signals **eliminated edge cases**.
-2. **Effective LOC ratio (`R_loc = loc_port / loc_ref`).** On non-trivial logic (`loc_ref > 25`), `R_loc < 0.25` signals a **shallow/incomplete port**. (Sanity gauge only—never pad LOC.)
+2. **Effective LOC ratio (`R_loc = loc_port / loc_ref`).** On non-trivial logic (`loc_ref > 25`), `R_loc < 0.25` is a **hint to inspect** for missing edge cases—not an automatic defect if a concise port covers the full contract and side effects.
 3. **Downstream side effects.** Verify every required external effect beyond the local DB write: telemetry/analytics, outbound messaging/email, real-time broadcasts/WebSockets, cache/session invalidation, and billing/meters.
 4. **Multi-tenant authorization guards.** Every handler accepting a tenant/resource ID must run an explicit read/write auth check (flag missing guards as **IDOR / tenant-leak hazard**).
 5. **Transaction & atomicity boundaries.** Multi-table mutations or cascading updates/deletes must be wrapped in a transaction (flag missing ones as **partial-write hazard**).
@@ -39,7 +39,7 @@ When auditing a port or major service against a reference implementation, score 
 ## Severity Tiers
 
 - **CRITICAL:** hollow dummy-success endpoints, missing auth guard on mutating/scoped handlers (IDOR), missing transaction on multi-table writes.
-- **MAJOR:** `R_loc < 0.25` on complex logic, bypassed downstream side effects, swallowed errors.
+- **MAJOR:** bypassed downstream side effects, swallowed errors, or eliminated edge cases verified against the reference (use `R_loc < 0.25` only as a triage hint).
 - **MINOR:** missing edge-case validation, orphaned utility functions.
 
 For verifying a single fix end-to-end, use [evidence-first verification](../evidence-first-verification/SKILL.md).

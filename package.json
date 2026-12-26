@@ -1,7 +1,7 @@
 {
   "name": "srstack",
   "version": "0.1.0",
-  "description": "Battle-tested agent skills and markdown templates for high-rigor software engineering (any language, plus Rust companions) and multi-session AI-assisted development.",
+  "description": "Opinionated agent skills and markdown templates for high-rigor software engineering (any language, plus Rust companions) and multi-session AI-assisted development.",
   "type": "module",
   "license": "MIT",
   "repository": {
