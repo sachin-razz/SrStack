@@ -1,31 +1,22 @@
 ---
 name: evidence-first-verification
-description: >-
-  Debug and verify changes against live files, docs, probes, real database
-  records, and project test suites—never guesses. Use when diagnosing bugs,
-  validating edits, installing editable local packages, or preparing selective
-  task-scoped commits.
+description: Diagnose and verify changes through real console commands, using focused regression checks and copy-pasteable proof.
 ---
 
 # Evidence-First Verification
 
-Verify every claim, root cause, and fix against live evidence before reporting done.
+Every completed fix needs live console proof. Run the smallest command that exercises the behavior through its normal entry point. Give the user a copy-pasteable command, preferably one line, and the observed result. Match the evidence to the claim. Compilation proves a build, and a mocked check proves only the behavior it exercises.
 
-## Practices
+## Reproduce and fix
 
-1. **Verify against live sources.** Check actual files, vendor docs, runtime output, or small targeted probes before asserting behavior, scopes, endpoints, versions, or pricing. Never guess from memory; flag anything unconfirmed.
-2. **Check the measurement instrument first.** Before trusting a metric or regression report, verify the harness and baseline (resolved config/data paths, regex boundaries, pre-repair labels).
-3. **Identify the counter-example before fixing.** Before writing a fix, pick the input that must *not* change and test against it first so fixing one bug does not regress ten others.
-4. **Debug via minimal console probes.** Add targeted trace output and rerun the one failing command instead of reasoning in the abstract; hand back a copy-pasteable one-liner proving the fix. For restart bugs, check stale persistent state (caches, lock files, config, serialized state) before suspecting code.
-5. **Stress-test in a scratchpad first.** For tricky or risky logic, prototype and stress-test it in a disposable scratch script before wiring it into main files.
-6. **Don't stop at the first working fix.** Probe one layer deeper before calling a failure "external / unfixable" or wrapping a dead dependency in retries; compare plausible root-cause fixes and verify the chosen one live.
-7. **Fix the root cause—never delete to silence a bug.** Check usage and impact before removing any code, import, test, or feature. Do not drop working functionality to make an error disappear.
-8. **Test against realistic state, offline, with small fixtures.** Run unit and integration suites against real database records or faithful fixtures (`cargo test`, `uv run pytest`, `uv run python manage.py test`, `unittest`, or `node --test`). Use the smallest real sample that exercises the path (save bandwidth and RAM). Never let tests or probes hit external networks—use `127.0.0.1` loopback fakes or the discard port (`127.0.0.1:9`), not real hosts or `.invalid` DNS lookups.
-9. **Editable installs without gratuitous bumps.** When iterating on local multi-package workspaces (e.g., Python `uv`), refresh editable installs (`uv pip install --no-deps -e ...`) without bumping package versions unless a release tag is explicitly requested.
-10. **Selective, clean commits.** Stage and commit **only** task-scoped files. Leave pushing branches and tags to the owner unless explicitly asked.
+1. Run the failing command against the smallest realistic input. Confirm it uses the intended binary, config, target, and data. Identify a nearby behavior to preserve.
+2. If the cause is unclear, add targeted diagnostics at the suspected boundary and rerun that command. For restart failures, check the relevant cache, lock file, config, or serialized state. Use a disposable probe to compare candidates when the failure is hard to isolate.
+3. Ask whether the first working fix is the right fix. Check the dependency one layer up or down when the cause appears external. Compare a viable alternate path with retries or timeouts when a dependency may be unavailable. Preserve working behavior while resolving the cause.
+4. Rerun the reproduction and the nearby regression check. For a bug with an uncovered failure mode, show the focused regression failing before the fix and passing after it. When the original red run is unavailable, say so and report the evidence actually collected.
 
-## Completion Criteria
+## Choose the proof
 
-- Exact verification commands run and their results (pass/fail counts, errors) are reported verbatim.
-- Any unverified paths or skipped checks are explicitly listed.
-- `git status` / `git diff --cached` confirms only task-scoped files are committed.
+- Use a local process, realistic fixture, scratch database, or loopback service by default. If the relevant behavior requires a live external target and the task authorizes it, use the smallest safe target that exercises that behavior. Keep automated regression tests isolated from external services.
+- For docs, configuration, and skills, run the relevant validator, render, or read-only smoke check. State what the check covers. For a measured performance claim, use [benchmark audit](../bench-audit/SKILL.md).
+- For editable local packages, confirm the test imports the edited source. Refresh the local install when needed and reserve version changes for release work.
+- Report the exact command and outcome. If credentials, tooling, or a target make a check impossible, identify the blocker and the closest evidence obtained. Leave the unavailable behavior unverified.

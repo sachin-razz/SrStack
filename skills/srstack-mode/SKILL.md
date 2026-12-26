@@ -1,38 +1,45 @@
 ---
 name: srstack-mode
-description: >-
-  Entry-point router for the SrStack engineering system. Activate when starting
-  a new project, planning a feature, writing or optimizing hot paths/decoders,
-  auditing benchmarks, reviewing a diff, verifying changes, or handing off a
-  session. Routes the agent to the exact SrStack skill(s) needed without loading
-  all of them at once.
+description: Pick SrStack's fast or full workflow, then load only the specialist skills needed for the task.
 ---
 
-# SrStack Mode (Router)
+# SrStack Mode
 
-Route each phase of work to the matching `SrStack` skill. Load only the skills the current task actually triggers.
+Follow the user's scope and the repository's requirements first. Use this router to select a workflow and the skills needed for it.
 
-## Routing Table
+## Choose a path
 
-| Task / Trigger | Load Skill |
+**Fast path.** Use for a localized, reversible fix with an observable outcome and a small regression surface. Examples include correcting a CLI label, fixing an isolated formatting bug, or restoring an existing validation branch.
+
+1. Read the touched code and the closest test or caller. Reproduce the problem with the smallest real console command and identify one neighboring behavior to preserve.
+2. Make the smallest fix that addresses the cause. Compare plausible alternatives when they differ materially. Use the existing regression coverage, or add a focused test when it would catch a case the suite misses.
+3. Follow [evidence-first verification](../evidence-first-verification/SKILL.md). Rerun the reproduction and the relevant regression check, then give the user the shortest copy-pasteable proof command and its result.
+
+The fast path skips milestone planning, broad audits, and handoff updates unless the user or repository requires them. Either path still runs applicable repository gates.
+
+**Full path.** Use for a milestone, a cross-component change, a change to persisted state or migration behavior, a public contract or security boundary, concurrency or process cleanup, a dependency change, or a measured performance claim. Switch to it if a small fix reveals one of those risks or the console evidence shows a wider blast radius. Carry forward the evidence already collected.
+
+1. Read the current handoff, relevant tracker item, and recent history. Record any material design decision in the appropriate existing plan or decision log before changing implementation.
+2. Load the relevant specialists below. Keep the change within the active milestone.
+3. Prove the behavior through the real entry point. Review affected failure paths and invariants, especially bounds, cleanup, compatibility, secrets, and unrelated edits.
+4. Follow the repository's closeout workflow. Update the implementation record, issue tracker, or handoff when each has new information.
+
+The live console proof applies to both paths. A real local process, file, database fixture, browser flow, or relevant inspection command can supply the evidence. Report an unavailable check explicitly and keep claims within what the completed checks actually show.
+
+## Skill ownership
+
+| Need | Skill |
 |---|---|
-| Quick alignment check on our 4 core engineering pillars | [`our-way`](../our-way/SKILL.md) |
-| Starting or initializing a new repo (any language) | [`project-bootstrap`](../project-bootstrap/SKILL.md) |
-| Designing a new crate, package, service, or API boundary | [`core-architecture-principles`](../core-architecture-principles/SKILL.md) |
-| Designing or building UI components, apps, design systems, or SDKs | [`ui-architecture`](../ui-architecture/SKILL.md) |
-| Planning features, logging shipped work, or tracking `P0`/`P1`/`P2` issues | [`plans-and-decisions-log`](../plans-and-decisions-log/SKILL.md) |
-| Writing/optimizing decoders, codecs, parsers, or hot loops (any language) | [`firmware-rules`](../firmware-rules/SKILL.md) (Rust: [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md)) |
-| Reviewing or writing speed, FPS, startup, or binary-size benchmarks (any language) | [`bench-audit`](../bench-audit/SKILL.md) (Rust: [`rust-bench-audit`](../rust-bench-audit/SKILL.md)) |
-| Debugging, verifying fixes, editable installs, or committing cleanly | [`evidence-first-verification`](../evidence-first-verification/SKILL.md) |
-| Opening a PR, setting up lints/CI, checking licenses, or vendoring deps (any language) | [`pr-and-vendor-hygiene`](../pr-and-vendor-hygiene/SKILL.md) (Rust: [`rust-pr-and-vendor-hygiene`](../rust-pr-and-vendor-hygiene/SKILL.md)) |
-| Starting, focusing, or closing a build session (one milestone, capture ideas) | [`session-discipline`](../session-discipline/SKILL.md) |
-| Ending a long session, compacting context, or resuming work | [`leftovers-handoff`](../leftovers-handoff/SKILL.md) |
+| Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
+| Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
+| Design core APIs, boundaries, or state architecture | [Core architecture principles](../core-architecture-principles/SKILL.md) |
+| Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
+| Plan, record a design decision, or update delivery status | [Plans and decisions log](../plans-and-decisions-log/SKILL.md) |
+| Bound parsers, memory, and hot loops | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) for Rust-specific checks |
+| Measure speed, FPS, startup, allocations, or size | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) for Rust or WASM tooling |
+| Diagnose, reproduce, and verify behavior | [Evidence-first verification](../evidence-first-verification/SKILL.md) |
+| Handle commits, PRs, dependencies, or vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
+| Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |
+| Write or read the resume point for substantial work | [Leftovers handoff](../leftovers-handoff/SKILL.md) |
 
-## Default Lifecycle Flow
-
-1. **Orient:** read `leftovers.md`, `plans/issue_and_new_features.md` (if present), and recent `git log` commits to understand real repo state; otherwise offer [`project-bootstrap`](../project-bootstrap/SKILL.md).
-2. **Design (plan-first):** apply [`core-architecture-principles`](../core-architecture-principles/SKILL.md) and write the plan/decision entry before coding non-trivial changes.
-3. **Build:** apply [`firmware-rules`](../firmware-rules/SKILL.md) (Rust: [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md)) on decoders/hot paths and reuse existing core code before writing new code.
-4. **Verify:** run [`evidence-first-verification`](../evidence-first-verification/SKILL.md) (and [`bench-audit`](../bench-audit/SKILL.md), Rust: [`rust-bench-audit`](../rust-bench-audit/SKILL.md), if making any performance or size claim).
-5. **Adversarial diff check:** before finalizing a non-trivial diff, try to break your own change—check untrusted-input bounds, error/OOM paths, hot-path allocations, outbound egress/SSRF/secret handling, missing regression tests, and unrelated edits outside task scope.
-6. **Hand off:** make selective task-scoped commits (leave push/tags to the owner unless asked) and update `leftovers.md` and `plans/issue_and_new_features.md`.
+The general skills own shared rules. The Rust skills add language-specific checks and link back to the shared rule when needed. Reuse context already loaded in the session.
