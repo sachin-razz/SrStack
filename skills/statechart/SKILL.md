@@ -1,0 +1,26 @@
+---
+name: statechart
+description: >-
+  Model tricky workflows, lifecycles, editors, retries, or protocols as an
+  explicit tagged-union state machine with a separate, uncompressed Mermaid
+  diagram before coding. Eliminate boolean soup, define invalid transitions,
+  keep states serializable for suspension, and verify every transition from the
+  console.
+---
+
+# Statechart
+
+Before coding any multi-state workflow (interactions, async jobs, retries, circuit breakers, sync/payment lifecycles), model it explicitly instead of piling up booleans (`isLoading && !hasError && isRetrying`).
+
+## Workflow
+
+1. **Draw a separate, uncompressed Mermaid diagram in `plans/`.** One `stateDiagram-v2` or `flowchart` per subsystem or user journey—never compress unrelated flows into one giant diagram, and archive rather than delete old diagrams when updating.
+2. **Replace boolean soup with a tagged union / enum.** Give each state its own variant carrying **only** the data valid in that state (e.g., `Pending { target, start }`, `Panning { last }`, `Selecting { anchor, additive }`).
+3. **List every transition, guard, and invalid move.**
+   - `State + Event [Guard] → NextState + SideEffect`
+   - Explicitly reject or no-op impossible transitions instead of letting them corrupt state.
+   - Include resilience states where relevant (`RetryWait`, `CircuitOpen`, `Failed`, `Closed`).
+4. **Design for suspension.** Keep state values plain and serializable so sessions, jobs, or rooms can suspend, persist, and rehydrate cleanly.
+5. **Prove transitions and wiring.**
+   - Test both **valid** transitions and **invalid/duplicate** events through the real state-machine entry point ([evidence-first verification](../evidence-first-verification/SKILL.md)).
+   - Confirm no state or event is orphaned/dead ([wiring audit](../wiring-audit/SKILL.md)).

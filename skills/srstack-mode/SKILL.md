@@ -33,6 +33,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
 | Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
 | Design core APIs, boundaries, or state architecture | [Core architecture principles](../core-architecture-principles/SKILL.md) |
+| Model multi-state workflows, editors, retries, or lifecycles before coding | [Statechart](../statechart/SKILL.md) |
 | Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
 | Plan, record a design decision, or update delivery status | [Plans and decisions log](../plans-and-decisions-log/SKILL.md) |
 | Bound parsers, memory, and hot loops | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) for Rust-specific checks |
