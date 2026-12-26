@@ -18,6 +18,7 @@ Route each phase of work to the matching `SrStack` skill. Load only the skills t
 |---|---|
 | Starting or initializing a new repo (any language) | [`project-bootstrap`](../project-bootstrap/SKILL.md) |
 | Designing a new crate, package, service, or API boundary | [`core-architecture-principles`](../core-architecture-principles/SKILL.md) |
+| Designing or building UI components, apps, design systems, or SDKs | [`ui-architecture`](../ui-architecture/SKILL.md) |
 | Planning features, logging shipped work, or tracking `P0`/`P1`/`P2` issues | [`plans-and-decisions-log`](../plans-and-decisions-log/SKILL.md) |
 | Writing/optimizing decoders, codecs, parsers, or hot loops (any language) | [`firmware-rules`](../firmware-rules/SKILL.md) (Rust: [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md)) |
 | Reviewing or writing speed, FPS, startup, or binary-size benchmarks (any language) | [`bench-audit`](../bench-audit/SKILL.md) (Rust: [`rust-bench-audit`](../rust-bench-audit/SKILL.md)) |
