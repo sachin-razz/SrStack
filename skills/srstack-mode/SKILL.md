@@ -23,6 +23,7 @@ Route each phase of work to the matching `SrStack` skill. Load only the skills t
 | Reviewing or writing speed, FPS, startup, or binary-size benchmarks (any language) | [`bench-audit`](../bench-audit/SKILL.md) (Rust: [`rust-bench-audit`](../rust-bench-audit/SKILL.md)) |
 | Debugging, verifying fixes, editable installs, or committing cleanly | [`evidence-first-verification`](../evidence-first-verification/SKILL.md) |
 | Opening a PR, setting up lints/CI, checking licenses, or vendoring deps (any language) | [`pr-and-vendor-hygiene`](../pr-and-vendor-hygiene/SKILL.md) (Rust: [`rust-pr-and-vendor-hygiene`](../rust-pr-and-vendor-hygiene/SKILL.md)) |
+| Starting, focusing, or closing a build session (one milestone, capture ideas) | [`session-discipline`](../session-discipline/SKILL.md) |
 | Ending a long session, compacting context, or resuming work | [`leftovers-handoff`](../leftovers-handoff/SKILL.md) |
 
 ## Default Lifecycle Flow
