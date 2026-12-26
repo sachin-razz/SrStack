@@ -30,6 +30,8 @@ Whenever creating a new project in any language, scaffold the documentation and 
 
 ## Steps
 
+0. **Fast path:** if `npx` is available, run `npx github:sachin-razz/SrStack init` (never overwrites existing files) to copy the starter files from [`templates/`](../../templates/). Otherwise create them manually as below.
+
 1. **Create `plans/`:**
    - `plans/architecture.md` — short header marking it owner-owned.
    - `plans/implemented-log.md` — header explaining `[IMPLEMENTED]` / `[IN PROGRESS]` / `[PLANNED]` / `[REJECTED]` tags and the rule that every shipped item includes a copy-pasteable verification command.

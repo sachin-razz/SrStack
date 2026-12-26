@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(root, 'skills');
+const templatesDir = join(root, 'templates');
+const prTemplate = join(root, '.github', 'pull_request_template.md');
 const args = process.argv.slice(2);
 
 const has = (flag) => args.includes(flag);
@@ -19,13 +21,47 @@ if (has('--help') || has('-h')) {
 
 Usage:
   npx github:sachin-razz/SrStack [options]
+  npx github:sachin-razz/SrStack init [--dest <dir>]
+
+Commands:
+  init              Scaffold leftovers.md, plans/, vendor/README.md, and
+                    .github/pull_request_template.md (never overwrites existing files)
 
 Options:
   --list            List available skills
   --global, -g      Install into ~/.agents/skills instead of ./.agents/skills
   --skill <name>    Install only a single skill (repeatable via comma: a,b)
-  --dest <dir>      Install into a custom directory
+  --dest <dir>      Target directory (for skills or init)
   --help, -h        Show this help`);
+  process.exit(0);
+}
+
+if (args[0] === 'init') {
+  const target = resolve(valueOf('--dest') ?? process.cwd());
+  const files = [
+    ['leftovers.md', join(templatesDir, 'leftovers.md')],
+    ['plans/architecture.md', join(templatesDir, 'plans', 'architecture.md')],
+    ['plans/implemented-log.md', join(templatesDir, 'plans', 'implemented-log.md')],
+    ['plans/issue_and_new_features.md', join(templatesDir, 'plans', 'issue_and_new_features.md')],
+    ['plans/decisions.md', join(templatesDir, 'plans', 'decisions.md')],
+    ['vendor/README.md', join(templatesDir, 'vendor', 'README.md')],
+    ['.github/pull_request_template.md', prTemplate],
+  ];
+  const created = [];
+  const skipped = [];
+  for (const [rel, src] of files) {
+    const out = join(target, rel);
+    if (existsSync(out)) {
+      skipped.push(rel);
+      continue;
+    }
+    mkdirSync(dirname(out), { recursive: true });
+    cpSync(src, out);
+    created.push(rel);
+  }
+  console.log(`Scaffolded SrStack layout in ${target}:`);
+  for (const f of created) console.log(`  + ${f}`);
+  for (const f of skipped) console.log(`  = ${f} (kept existing)`);
   process.exit(0);
 }
 

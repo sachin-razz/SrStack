@@ -25,20 +25,24 @@ Every skill follows the `SKILL.md` progressive-disclosure format (compatible wit
 
 ## Templates
 
-- [`.github/pull_request_template.md`](.github/pull_request_template.md) — compact 3-item PR gate for Rust repositories.
+- [`templates/`](templates/) — minimal starters for `leftovers.md`, `plans/{architecture,implemented-log,issue_and_new_features,decisions}.md`, and `vendor/README.md`.
+- [`.github/pull_request_template.md`](.github/pull_request_template.md) — compact verification gate.
 
-## Install
+## Install & Scaffold
 
 With `npx` (zero dependencies, straight from GitHub):
 
 ```bash
-# Project-local (./.agents/skills)
+# Install skills project-local (./.agents/skills)
 npx github:sachin-razz/SrStack
 
-# Global (~/.agents/skills)
+# Install skills globally (~/.agents/skills)
 npx github:sachin-razz/SrStack --global
 
-# Install specific skills or list all
+# Scaffold plans/, leftovers.md, vendor/README.md, and PR template (never overwrites)
+npx github:sachin-razz/SrStack init
+
+# List or pick specific skills
 npx github:sachin-razz/SrStack --list
 npx github:sachin-razz/SrStack --skill srstack-mode,project-bootstrap
 ```
