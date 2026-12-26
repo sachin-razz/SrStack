@@ -1,0 +1,40 @@
+---
+name: firmware-rules
+description: >-
+  Apply firmware-grade engineering discipline in any language (Rust, C/C++, Zig,
+  Go, Python, JS/TS): bounded memory, buffer reuse, untrusted-input budgets,
+  recoverable errors, paged growth, zero-alloc hot paths, and anti-dogma
+  profiling. Use when designing, writing, reviewing, or optimizing decoders,
+  parsers, codecs, render/tick loops, or latency-sensitive hot paths.
+---
+
+# Firmware Rules (Any Language)
+
+Build decoders and hot paths like firmware: every rule below is backed by a profile or a test, or it is a wish. For Rust-specific `GlobalAlloc` test patterns and `unsafe` rules, see [`rust-firmware-rules`](../rust-firmware-rules/SKILL.md).
+
+## Core Rules
+
+1. **Bounded memory.** Use small inline/stack storage before heap allocation and enforce hard caps on windows, caches, and histories. Pre-size containers only from **your own** constants, never from a length read out of untrusted input.
+2. **Reuse buffers.** Keep long-lived encoders, scratch buffers, and output slices alive and reset/clear them between calls. Use reset arenas only for scratch that dies together (per frame or per request)—never for mixed-lifetime domain objects.
+3. **Budgets on untrusted input.** Cap initial container reservations (e.g., `<= 64` entries) and grow as items actually decode. Enforce a per-input-byte work budget so crafted bytes cannot trigger decompression or allocation bombs.
+4. **Recoverable errors, never crashes.** Return structured errors on damaged/hostile bytes and handle OOM gracefully rather than panicking, aborting, or letting uncaught exceptions tear down the process.
+5. **Paged growth over geometric doubling.** For large contiguous buffers or columnar stores (especially under 32-bit/WASM limits), prefer fixed-size pages plus a small page table so growth copies nothing and avoids 3× transient memory spikes.
+6. **Simple first, hash-DoS-safe past threshold.** Use a linear scan over a flat buffer for tiny collections (e.g., `<= 32` keys); switch to a keyed/randomized hash map past the threshold to avoid quadratic collision attacks.
+7. **Bounded work per tick.** Slice heavy background work (decoding, indexing, state integration) into fixed per-frame or per-tick chunks instead of stalling one frame/request.
+8. **Zero allocations per hot tick.** Hot render, drag, pan, or tight loop paths mutate existing buffers in place. Prove it with your language's allocation counter.
+9. **Cull before you optimize.** Algorithmic wins (spatial culling, sweep-and-prune, typed records instead of key lookups, view-first loading) beat micro-tuning by orders of magnitude.
+10. **Measure first, prove it.** Profile, fix the single top hotspot, measure again, and keep the regression test.
+
+## Anti-Dogma Checks
+
+- Modern allocator fast paths are cheap; measure allocation **count** and profile before building custom allocators.
+- Enable SIMD/vectorization only when profiles show arithmetic loops are hot. Hash maps, string compares, and tree inserts rarely benefit.
+- Keep safe defaults (no unsafe/unchecked indexing) unless a profile explicitly flags bounds checks.
+
+## Proof Tests by Ecosystem
+
+- **Rust:** custom `GlobalAlloc` counting test ([`rust-firmware-rules`](../rust-firmware-rules/SKILL.md)).
+- **Go:** `testing.AllocsPerRun` asserting `0` allocs on hot paths.
+- **Python:** `tracemalloc` snapshot delta across warm iterations / hostile inputs.
+- **JS/TS:** `--expose-gc` + `process.memoryUsage()` or DevTools allocation profiling on warm loops.
+- **C/C++/Zig:** wrapped allocator or arena high-water mark assertions.
