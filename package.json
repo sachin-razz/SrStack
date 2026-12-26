@@ -11,6 +11,9 @@
   "bin": {
     "srstack": "./bin/srstack.mjs"
   },
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
   "files": [
     "bin",
     "skills",
