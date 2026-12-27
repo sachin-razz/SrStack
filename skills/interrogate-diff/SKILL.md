@@ -20,6 +20,10 @@ Switch hats from author to hostile reviewer. **Try to break your own diff** befo
 5. **Secrets, egress & safety.** Any plaintext API keys/tokens in diffs, prompts, or logs? Any raw outbound URL calls bypassing the shared egress/SSRF guard?
 6. **Wiring & stubs.** Does every new helper/module have a real production caller ([wiring audit](../wiring-audit/SKILL.md))? Any placeholder returns?
 7. **Tests & proof.** Does a focused regression test fail without the fix and pass with it? Do you have live console proof ([evidence-first verification](../evidence-first-verification/SKILL.md))?
+8. **Load-bearing deletion ("delete the part").** For every new helper, wrapper, branch, config flag, or guard, ask: *if I remove it and rerun the checks, what breaks?*
+   - **A real test fails** -> load-bearing; keep it.
+   - **Nothing fails** -> either **delete it** (dead/speculative code) or **add the missing failure test** (real invariant), never leave it unproved.
+   - *Guardrail:* never delete an untested bounds, cleanup, or security/SSRF guard just because happy-path tests stay green.
 
 ## Output Format
 
