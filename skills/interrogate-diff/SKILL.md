@@ -24,6 +24,7 @@ Switch hats from author to hostile reviewer. **Try to break your own diff** befo
    - **A real test fails** -> load-bearing; keep it.
    - **Nothing fails** -> either **delete it** (dead/speculative code) or **add the missing failure test** (real invariant), never leave it unproved.
    - *Guardrail:* never delete an untested bounds, cleanup, or security/SSRF guard just because happy-path tests stay green.
+9. **Boringly clear, reviewable diff.** Prefer the obvious, flat implementation a human can verify in one read—strip clever indirection, premature generalization, and cosmetic churn that obscure the real behavior change.
 
 ## Output Format
 
