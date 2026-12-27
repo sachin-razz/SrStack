@@ -14,6 +14,7 @@ Treat every performance number as guilty until its timing boundaries, workload, 
 
 ## Audit Checklist
 
+0. **Confirm it should exist first.** Before optimizing or benchmarking, verify the requirement has a real owner ([core architecture principles](../core-architecture-principles/SKILL.md)) and survived load-bearing deletion ([interrogate diff](../interrogate-diff/SKILL.md))—never tune dead or speculative code.
 1. **Match timing boundaries to the claim.**
    - Separate CPU-only headless ticks from end-to-end GPU/browser/network latency. A local microbenchmark cannot substantiate an end-to-end FPS or user-perceived latency claim.
    - Include mutation/input/commit cost inside the timed window when reporting edit, drag, or request time.

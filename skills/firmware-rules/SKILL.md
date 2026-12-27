@@ -22,7 +22,7 @@ Apply these rules where the task touches resource bounds or a hot path. Use the 
 6. **Simple first, hash-DoS-safe past threshold.** Use a linear scan over a flat buffer for tiny collections (e.g., `<= 32` keys); switch to a keyed/randomized hash map past the threshold to avoid quadratic collision attacks.
 7. **Bounded work per tick.** Slice heavy background work (decoding, indexing, state integration) into fixed per-frame or per-tick chunks instead of stalling one frame/request.
 8. **Allocation-free hot ticks.** When the path promises zero allocations, mutate existing buffers in place and verify the promise with an allocation counter.
-9. **Cull before you optimize.** Algorithmic wins (spatial culling, sweep-and-prune, typed records instead of key lookups, view-first loading) beat micro-tuning by orders of magnitude.
+9. **Delete before you optimize.** Never optimize code that shouldn't exist—verify the requirement's real owner ([core architecture principles](../core-architecture-principles/SKILL.md)) and cut unproved parts ([interrogate diff](../interrogate-diff/SKILL.md)) first. Then prefer algorithmic wins (spatial culling, sweep-and-prune, typed records instead of key lookups, view-first loading) over micro-tuning.
 10. **Measure before optimizing.** Profile the actual path, fix the biggest measured cost, and repeat the measurement using [benchmark audit](../bench-audit/SKILL.md).
 
 ## Anti-Dogma Checks
