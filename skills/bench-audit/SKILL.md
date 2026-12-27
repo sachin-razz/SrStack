@@ -25,7 +25,7 @@ Treat every performance number as guilty until its timing boundaries, workload, 
    - Reset or rebuild state between iterations so later runs do not measure accumulated state.
    - Avoid mixing headless and GPU/IO runs inside one summary table.
 3. **Report honest statistics.**
-   - Prefer **median + p95/p99 + sample count (N)** over `best-of-N` or single-run timings.
+   - Prefer **median + range + p95/p99 + sample count (N)** over `best-of-N` or single-run timings. Alternate baseline and candidate across at least 3 samples each; if the delta falls inside normal variation, report it as **inconclusive**.
    - Handle nested/object metrics explicitly in reducers (never pass objects to a numeric comparator).
 4. **Track allocations accurately.**
    - Record allocation counts **for the same iteration** whose duration you report (or report min/median allocs), not whichever iteration happened to run last.
