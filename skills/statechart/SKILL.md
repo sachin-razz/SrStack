@@ -2,11 +2,12 @@
 name: statechart
 description: >-
   Use when designing, implementing, or reviewing any multi-state workflow,
-  lifecycle, probe, editor, retry loop, or protocol, including when the user
-  shares a state diagram or asks an agent to follow one. Models it as a
-  transition table plus tagged-union state machine with a Mermaid diagram,
-  covers failure, cancel, timeout and cleanup paths, and verifies invariants
-  with a bounded BFS script in research/, TLA+, or Lean.
+  web app feature flow, DB/API status schema, lifecycle, probe, editor, retry
+  loop, or protocol, including when the user shares a state diagram or asks an
+  agent to follow one. Models it as a transition table plus tagged-union state
+  machine with a Mermaid diagram, covers failure, cancel, timeout and cleanup
+  paths, and verifies invariants with a bounded BFS script in research/, TLA+,
+  or Lean.
 ---
 
 # Statechart
@@ -118,6 +119,14 @@ Additional rules:
 ## Reviewing a diagram someone else drew
 
 Rebuild the table from it, run step 3 against every state, and report missing edges, uneven failure labels, and vague evidence. Check that labels are readable and that each edge's source is unambiguous; split a crowded chart or move shared failures into global rules.
+
+## Web Apps & Schemas
+
+For web feature workflows (checkout, onboarding, multi-step forms, uploads, auth, approvals, billing), map the transition table directly across all three layers—keep **static CRUD tables** with no lifecycle as plain typed schemas instead:
+
+- **DB schema:** store an explicit `status` enum/constraint instead of nullable boolean soup (`is_paid`, `is_failed`, `cancelled_at`). Add DB `CHECK` constraints so state-specific columns (e.g., `failure_reason`, `paid_at`) are required in that state and forbidden in others.
+- **API & concurrency:** enforce transitions server-side with compare-and-swap (`UPDATE ... WHERE id = ? AND status = ?`) and idempotency keys so double-clicks, refreshes, and duplicate webhooks cannot corrupt state or repeat effects. Return explicit `409 Conflict` (or idempotent replay) on disallowed moves.
+- **Client UI:** drive buttons, spinners, error banners, and editable fields directly from the current state variant (TypeScript discriminated union / Zod schema)—never scattered `isLoading && !hasError && canSubmit` checks. Pair with [UI architecture](../ui-architecture/SKILL.md) and [product psychology](../product-psychology/SKILL.md).
 
 ## Larger systems
 
