@@ -25,7 +25,10 @@ The fast path skips milestone planning, broad audits, and handoff updates unless
 
 1. Read the current handoff, relevant tracker item, and recent history. Record any material design decision in the appropriate existing plan or decision log before changing implementation.
 2. Load the relevant specialists below. Keep the change within the active milestone.
-3. Prove the behavior through the real entry point. **Before you trust a PASS, build one case that deserves to fail but could fool the check:** ask *"What bad behavior could still produce the expected output? Name one way it could happen one layer outside the thing you're measuring. Run the smallest fixture that does it through the real entry point."* Timebox finding it to 10 minutes and reuse that fixture for red-before-green and load-bearing deletion checks; if no credible case is found, record which assumption remains untested. Review affected failure paths and invariants, especially bounds, cleanup, compatibility, secrets, and unrelated edits.
+3. Prove the behavior through the real entry point. **Before you trust a PASS, build one case that deserves to fail but could fool the check:**
+   > What bad behavior could still produce the expected output? Name one way it could happen one layer outside the thing you’re measuring. Run the smallest fixture that does it through the real entry point.
+
+   Timebox finding it to 10 minutes and reuse that fixture for red-before-green and load-bearing deletion checks; if no credible case is found, record which assumption remains untested. Review affected failure paths and invariants, especially bounds, cleanup, compatibility, secrets, and unrelated edits.
 4. Follow the repository's closeout workflow. Update the implementation record, issue tracker, or handoff when each has new information, and list any unprompted taste or design decisions made along with the other options considered.
 
 The live console proof applies to both paths. A real local process, file, database fixture, browser flow, or relevant inspection command can supply the evidence. Report an unavailable check explicitly and keep claims within what the completed checks actually show.
