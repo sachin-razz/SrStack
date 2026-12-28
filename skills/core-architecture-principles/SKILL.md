@@ -33,7 +33,7 @@ Answer before creating any new crate or package:
 ## Modularity Patterns
 
 - **Reuse before writing:** inspect existing core packages, definitions, and shared utilities before building new code.
-- **Question every requirement (owner check):** before adding a constraint, flag, or abstraction, name the real caller or failure requiring it today—reject "maybe later" or legacy habit.
+- **Question every requirement (owner check):** before adding a constraint, flag, or abstraction, name the real caller or failure requiring it today—reject "maybe later" or legacy habit. Extend the existing owner before adding a second path: reuse the existing path when it stays clear, add a new one only when you can name what sharing would break or obscure, and let the same acceptance test prove the smaller implementation.
 - **Idiot Index check:** compare solution weight (LOC, dependencies, infra) to the raw problem size; if a small problem pulls heavy machinery, simplify before optimizing.
 - **Host-as-bridge:** keep business/domain logic in framework-free core packages (Rust crates, pure-Python packages, or plain TS modules with zero ORM/web-framework imports); keep Django/web/API models, views, and adapters strictly at the edge.
 - **Decouple at the service layer, not the schema:** keep ForeignKeys, indexes, and tenant isolation intact; achieve portability in pure service classes instead of loosening schemas with dynamic resolvers or `GenericForeignKey`s.
