@@ -17,7 +17,7 @@ Before claiming anything is fixed, passing, clean, or done:
 1. **Identify** the exact command that proves the claim.
 2. **Run** the full command fresh in this turn (never rely on a prior run or memory).
 3. **Read** the full output, exit code, and failure count—never trust a subagent's summary without inspecting the actual output/diff.
-4. **Verify** the output directly confirms the claim. If not, state the actual status with evidence.
+4. **Verify** the output directly confirms the claim—and on high-risk checks (or whenever a check could silently accept bad input or declare success too early), run one **negative control** that deserves to fail through the real entry point (see `srstack-mode`). If not, state the actual status with evidence.
 5. **Stop on red flags:** hedging words (`should`, `probably`, `seems to`), partial checks treated as full passes, or committing/pushing without a fresh run.
 
 ## Reproduce and fix
