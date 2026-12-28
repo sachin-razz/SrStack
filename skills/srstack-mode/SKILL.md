@@ -39,14 +39,14 @@ The live console proof applies to both paths. A real local process, file, databa
 |---|---|
 | Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
 | Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
-| Design or fix boundaries, framing/parsing, core APIs, or state architecture | [Core architecture principles](../core-architecture-principles/SKILL.md) |
+| Boundaries, line framing, parsing, core APIs, or state — *validate/normalize at the edge; extend the existing owner before adding a second path* | [Core architecture principles](../core-architecture-principles/SKILL.md) |
 | Model multi-state workflows, editors, retries, or lifecycles before coding | [Statechart](../statechart/SKILL.md) |
 | Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
 | Design product flows, onboarding, trust, or UX around human psychology | [Product psychology](../product-psychology/SKILL.md) |
 | Ship SEO, OG images, shareable links, or prefilled try-it pages | [SEO and shareability](../seo-and-shareability/SKILL.md) |
 | Plan, record a design decision, or update delivery status | [Plans and decisions log](../plans-and-decisions-log/SKILL.md) |
-| Bound parsers, memory, and hot loops | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) for Rust-specific checks |
-| Measure speed, FPS, startup, allocations, or size | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) for Rust or WASM tooling |
+| Parsers, memory, errors, or hot loops — *bound inputs, reuse buffers, no panics (Rust: read the `rust-` companion for `Result`/alloc/`unsafe`/Kani)* | [Firmware rules](../firmware-rules/SKILL.md), plus [Rust firmware rules](../rust-firmware-rules/SKILL.md) |
+| Measure speed, FPS, startup, allocations, or size — *warmup, tail percentiles, raw+compressed (Rust/WASM: read the `rust-` companion for `black_box`/allocs)* | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) |
 | Test a feature's implementation approach before building (propose alternatives if it fails) | [Console spike](../console-spike/SKILL.md) |
 | Simulate and compare 2–3 competing ideas before building | [Idea simulation](../idea-simulation/SKILL.md) |
 | Changing a shared guard, identity check, or contract: trace callers, state/migrations, aliases, and rollback | [Blast radius](../blast-radius/SKILL.md) |
@@ -54,7 +54,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Check if new subsystems have real callers, no stubs, and ground-truth output | [Wiring audit](../wiring-audit/SKILL.md) |
 | Adversarially try to break your own diff before commit or PR | [Interrogate diff](../interrogate-diff/SKILL.md) |
 | Diagnose, reproduce, and verify behavior | [Evidence-first verification](../evidence-first-verification/SKILL.md) |
-| Format, lint, run repo gates, or handle commits/PRs/deps/vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
+| Format, lint, repo gates, commits/PRs, deps, or vendoring — *Rust: read the `rust-` companion for `cargo fmt`/`clippy`/`test`/`deny` even when not committing* | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) |
 | Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |
 | Write or read the resume point for substantial work | [Leftovers handoff](../leftovers-handoff/SKILL.md) |
 | Capture durable lessons and gotchas after a win, mistake, or milestone | [Reflect](../reflect/SKILL.md) |
