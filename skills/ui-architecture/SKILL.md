@@ -22,6 +22,9 @@ Keep UI logic, domain flavor, and visual styling cleanly separated so components
 6. **Stay inside the existing design system.** Build new screens, modals, and error states from tokens and patterns already in the project's design files; ask before importing outside references.
 7. **Build real variants for open visual choices.** When a visual direction is undecided, build real side-by-side pages on shared data and logic (cheap to delete the losers) instead of asking the user to pick from text descriptions.
 8. **Optional (multi-app only): copy-in recipe registry.** Only when sharing UI across multiple apps or external consumers, publish copy-into-project recipes (editable host-owned source) instead of locking consumers into opaque, pre-styled packages.
+9. **Isolate failures & degrade gracefully.** Wrap independent widgets/routes in error boundaries so one crash or slow third-party script never blanks the whole page.
+10. **Handle flaky networks & optimistic updates cleanly.** Show honest pending state, revert optimistic edits on failure without losing user input, and keep critical pages responsive on slow connections.
+11. **Protect Core Web Vitals.** Avoid layout shift (reserve media/skeleton space), keep initial JS small, and measure LCP/CLS/INP with [benchmark audit](../bench-audit/SKILL.md) when claiming web performance.
 
 ## Anti-Patterns to Avoid
 
