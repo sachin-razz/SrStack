@@ -16,7 +16,7 @@ Check every new crate, package, or subsystem against these principles before wri
 1. **The core is sacred.** Core engines and libraries import zero frameworks, ORMs, or cloud SDKs. Frameworks are thin adapters at the edge.
 2. **Opaque boundaries.** Rooms, tenants, accounts, and clients are opaque strings or numbers. Never bake a specific `User` or `Workspace` model into the core.
 3. **Resilience is ambient.** Retries, backoff, size limits, validation, and integrity checks live in the shared pipeline every call traverses—no feature can opt out by forgetting.
-4. **Typed objects for shapes we own; plain data for shapes others own.** Use strict types internally; keep wire protocols, registries, and third-party payloads as plain data validated at the boundary.
+4. **Typed objects for shapes we own; plain data for shapes others own.** Use strict types internally; validate, narrow types, normalize framing, and handle errors where data crosses a system boundary.
 5. **Design for suspension.** Sessions and rooms serialize, unload, and rehydrate cleanly; nothing holds a worker open while waiting. Use leases with fencing tokens when coordinating single-owner state across machines.
 6. **Shard by the natural partition key.** Prefix every room, cache, and persistence key with the opaque tenant ID.
 7. **Fast feedback.** Core logic must run and test in memory (no Docker, database, or browser required). Integration/browser checks are extra coverage, never the only coverage.

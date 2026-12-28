@@ -25,10 +25,11 @@ Before claiming anything is fixed, passing, clean, or done:
 1. Run the failing command against the smallest realistic input. Confirm it uses the intended binary, config, target, and data. Identify a nearby behavior to preserve.
 2. If the cause is unclear, add targeted diagnostics at the suspected boundary and rerun that command. For restart failures, check the relevant cache, lock file, config, or serialized state. Use a disposable probe to compare candidates when the failure is hard to isolate.
 3. Ask whether the first working fix is the right fix. Check the dependency one layer up or down when the cause appears external. Compare a viable alternate path with retries or timeouts when a dependency may be unavailable. Preserve working behavior while resolving the cause.
-4. Rerun the reproduction and the nearby regression check. For a bug with an uncovered failure mode, show the focused regression failing before the fix and passing after it. When the original red run is unavailable, say so and report the evidence actually collected.
+4. Rerun the reproduction and the nearby regression check. For a bug with an uncovered failure mode, write the focused regression **through the public interface** (CLI, public API, real pipes/IO) rather than private helpers, derive expected values from the contract, and show it failing before the fix and passing after it. Assert the error type callers branch on—and the exact message when it is part of the user/CLI contract. When the original red run is unavailable, say so and report the evidence actually collected.
 
 ## Choose the proof
 
+- **Keep tests deterministic.** Avoid tests that depend on `sleep()` timing or unrelated global state; synchronize on real signals, events, or barriers so delays never mask races. Script repeatable checks deterministically rather than relying on a one-time manual look.
 - Use a local process, realistic fixture, scratch database, or loopback service by default. If the relevant behavior requires a live external target and the task authorizes it, use the smallest safe target that exercises that behavior. Keep automated regression tests isolated from external services.
 - For docs, configuration, and skills, run the relevant validator, render, or read-only smoke check. State what the check covers. For a measured performance claim, use [benchmark audit](../bench-audit/SKILL.md).
 - For editable local packages, confirm the test imports the edited source. Refresh the local install when needed and reserve version changes for release work.

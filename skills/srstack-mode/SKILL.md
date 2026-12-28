@@ -54,7 +54,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Check if new subsystems have real callers, no stubs, and ground-truth output | [Wiring audit](../wiring-audit/SKILL.md) |
 | Adversarially try to break your own diff before commit or PR | [Interrogate diff](../interrogate-diff/SKILL.md) |
 | Diagnose, reproduce, and verify behavior | [Evidence-first verification](../evidence-first-verification/SKILL.md) |
-| Handle commits, PRs, dependencies, or vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
+| Format, lint, run repo gates, or handle commits/PRs/deps/vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
 | Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |
 | Write or read the resume point for substantial work | [Leftovers handoff](../leftovers-handoff/SKILL.md) |
 | Capture durable lessons and gotchas after a win, mistake, or milestone | [Reflect](../reflect/SKILL.md) |
