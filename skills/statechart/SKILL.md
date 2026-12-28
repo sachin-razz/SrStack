@@ -113,7 +113,7 @@ Additional rules:
 - Read the table and global rules before writing code.
 - List gaps and ambiguities first. Ask about any that change behavior; do not invent a transition silently.
 - Implement only listed transitions. A needed new one is added to the model first.
-- Finish with a map from each table row to its code and test, marking any row not covered.
+- Finish with a map from each table row to its code and test, marking any row not covered. For each row, ask: *“Where does the driver make this decision, and does the test force the race at that boundary?”*
 
 ## Reviewing a diagram someone else drew
 
