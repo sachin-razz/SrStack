@@ -57,5 +57,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Handle commits, PRs, dependencies, or vendoring | [PR and vendor hygiene](../pr-and-vendor-hygiene/SKILL.md), plus [Rust PR and vendor hygiene](../rust-pr-and-vendor-hygiene/SKILL.md) for Cargo gates |
 | Keep scope, clean up resources, or resume a session | [Session discipline](../session-discipline/SKILL.md) |
 | Write or read the resume point for substantial work | [Leftovers handoff](../leftovers-handoff/SKILL.md) |
+| Capture durable lessons and gotchas after a win, mistake, or milestone | [Reflect](../reflect/SKILL.md) |
+| Audit lessons against skills/rules, resolve contradictions, and prune stale prose | [Meditate](../meditate/SKILL.md) |
 
 The general skills own shared rules. The Rust skills add language-specific checks and link back to the shared rule when needed. Reuse context already loaded in the session.

@@ -1,7 +1,7 @@
 ---
 name: meditate
 description: >-
-  Audit brain/ lessons against .agents/skills/ and AGENTS.md: spot
+  Use when auditing brain/ lessons against .agents/skills/ and AGENTS.md: spot
   contradictions, promote recurring rules into automated checks or minimal skill
   updates, prune stale/duplicate prose, and keep the instruction stack lean and
   honest.

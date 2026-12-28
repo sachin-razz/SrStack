@@ -1,10 +1,10 @@
 ---
 name: reflect
 description: >-
-  Capture durable engineering lessons, OS/tool gotchas, and recurring review or
-  user corrections into brain/lessons.md after a debugging win, mistake, or
-  milestone—without duplicating leftovers.md, plans/decisions.md, or
-  plans/implemented-log.md.
+  Use when capturing durable engineering lessons, OS/tool gotchas, and recurring
+  review or user corrections into brain/lessons.md after a debugging win,
+  mistake, or milestone—without duplicating leftovers.md, plans/decisions.md,
+  or plans/implemented-log.md.
 ---
 
 # Reflect
