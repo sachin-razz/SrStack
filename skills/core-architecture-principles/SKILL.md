@@ -17,8 +17,8 @@ Check every new crate, package, or subsystem against these principles before wri
 2. **Opaque boundaries.** Rooms, tenants, accounts, and clients are opaque strings or numbers. Never bake a specific `User` or `Workspace` model into the core.
 3. **Resilience is ambient.** Retries, backoff, size limits, validation, and integrity checks live in the shared pipeline every call traverses—no feature can opt out by forgetting.
 4. **Typed objects for shapes we own; plain data for shapes others own.** Use strict types internally; validate, narrow types, normalize framing, and handle errors where data crosses a system boundary.
-5. **Design for suspension.** Sessions and rooms serialize, unload, and rehydrate cleanly; nothing holds a worker open while waiting. Use leases with fencing tokens when coordinating single-owner state across machines.
-6. **Shard by the natural partition key.** Prefix every room, cache, and persistence key with the opaque tenant ID.
+5. **Design for suspension.** Sessions and workers serialize, unload, and rehydrate cleanly; nothing holds a worker open while waiting. Use leases with fencing tokens when coordinating single-owner state across machines.
+6. **Shard by the natural partition key.** Prefix every session, cache, and persistence key with the opaque tenant ID.
 7. **Fast feedback.** Core logic must run and test in memory (no Docker, database, or browser required). Integration/browser checks are extra coverage, never the only coverage.
 
 ## 4-Question Creed Check
@@ -38,7 +38,7 @@ Answer before creating any new crate or package:
 - **Host-as-bridge:** keep business/domain logic in framework-free core packages (Rust crates, pure-Python packages, or plain TS modules with zero ORM/web-framework imports); keep Django/web/API models, views, and adapters strictly at the edge.
 - **Decouple at the service layer, not the schema:** keep ForeignKeys, indexes, and tenant isolation intact; achieve portability in pure service classes instead of loosening schemas with dynamic resolvers or `GenericForeignKey`s.
 - **Ports, not leftovers:** when extracting a pluggable module, move every feature and turn host model imports into ports; a host without a port disables the feature cleanly rather than failing.
-- **Cost as a first-class constraint:** gate paid/streaming APIs (e.g., VAD before STT), prefer cheaper models when quality holds, verify billed usage live, and present cost vs. latency trade-offs side by side.
+- **Cost as a first-class constraint:** gate paid/streaming APIs (e.g., cheap local filter before a metered call), prefer cheaper models when quality holds, verify billed usage live, and present cost vs. latency trade-offs side by side.
 - **Single outbound egress & secret hygiene:** route every outbound HTTP/WebSocket call through one shared egress layer (SSRF guard, circuit breaker, timeouts, credential injection) and seal secrets encrypted at rest (e.g., AEAD / AES-GCM). Never scatter raw outbound calls across feature code.
 - **Product features as data & aliases:** describe providers, connectors, operations, kinds, slots, and rules as validated declarative configs instead of per-vendor functions. When renaming or moving public symbols, keep old names as aliases.
 - **Real parsers/AST over brittle regex:** for structured syntax, expressions, or templates, use a proper parser/AST instead of growing regex chains; migrate callers onto the parser before removing the old regex.

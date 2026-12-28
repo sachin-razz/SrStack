@@ -13,7 +13,7 @@ Follow the user's scope and the repository's requirements first. Use this router
 
 ## Choose a path
 
-**Fast path.** Use for a localized, reversible fix with an observable outcome and a small regression surface. Examples include correcting a CLI label, fixing an isolated formatting bug, or restoring an existing validation branch.
+**Fast path.** Use for a localized, reversible fix with an observable outcome and a small regression surface. Examples include correcting a CLI label, fixing a broken button handler or layout glitch, or restoring an existing validation branch.
 
 1. Read the touched code and the closest test or caller. Reproduce the problem with the smallest real console command and identify one neighboring behavior to preserve.
 2. Make the smallest fix that addresses the cause. Compare plausible alternatives when they differ materially. Use the existing regression coverage, or add a focused test when it would catch a case the suite misses.
@@ -40,7 +40,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
 | Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
 | Boundaries, line framing, parsing, core APIs, or state — *validate/normalize at the edge; extend the existing owner before adding a second path* | [Core architecture principles](../core-architecture-principles/SKILL.md) |
-| Model multi-state workflows, editors, retries, or lifecycles before coding | [Statechart](../statechart/SKILL.md) |
+| Multi-state workflows, web app flows, DB/API status schemas, or adding a 2nd/3rd `is*`/`has*`/`*_at` flag | [Statechart](../statechart/SKILL.md) |
 | Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
 | Design product flows, onboarding, trust, or UX around human psychology | [Product psychology](../product-psychology/SKILL.md) |
 | Ship SEO, OG images, shareable links, or prefilled try-it pages | [SEO and shareability](../seo-and-shareability/SKILL.md) |
