@@ -24,7 +24,7 @@ Before claiming anything is fixed, passing, clean, or done:
 
 1. Run the failing command against the smallest realistic input. Confirm it uses the intended binary, config, target, and data. Identify a nearby behavior to preserve.
 2. If the cause is unclear, add targeted diagnostics at the suspected boundary and rerun that command. For restart failures, check the relevant cache, lock file, config, or serialized state. Use a disposable probe to compare candidates when the failure is hard to isolate.
-3. Ask whether the first working fix is the right fix. Check the dependency one layer up or down when the cause appears external. Compare a viable alternate path with retries or timeouts when a dependency may be unavailable. Preserve working behavior while resolving the cause.
+3. Ask whether the first working fix is the right fix. **Fix the pattern, not just the first instance:** find sibling checks, parsers, or callers with the same fault, and validate all bounds before writing disk artifacts. Check the dependency one layer up or down when the cause appears external. Compare a viable alternate path with retries or timeouts when a dependency may be unavailable. Preserve working behavior while resolving the cause.
 4. Rerun the reproduction and the nearby regression check. For a bug with an uncovered failure mode, write the focused regression **through the public interface** (CLI, public API, real pipes/IO) rather than private helpers, derive expected values from the contract, and show it failing before the fix and passing after it. Assert the error type callers branch on—and the exact message when it is part of the user/CLI contract. When the original red run is unavailable, say so and report the evidence actually collected.
 
 ## Choose the proof

@@ -9,7 +9,7 @@ description: >-
 
 # SrStack Mode
 
-Follow the user's scope and the repository's requirements first. Use this router to select a workflow and the skills needed for it.
+Follow the user's scope and the repository's requirements first. Use this router to select a workflow and the skills needed for it. In your reply, name each skill you read this session and the specific decision it changed.
 
 ## Choose a path
 
@@ -39,7 +39,7 @@ The live console proof applies to both paths. A real local process, file, databa
 |---|---|
 | Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
 | Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
-| Design core APIs, boundaries, or state architecture | [Core architecture principles](../core-architecture-principles/SKILL.md) |
+| Design or fix boundaries, framing/parsing, core APIs, or state architecture | [Core architecture principles](../core-architecture-principles/SKILL.md) |
 | Model multi-state workflows, editors, retries, or lifecycles before coding | [Statechart](../statechart/SKILL.md) |
 | Design or build UI or UI SDKs | [UI architecture](../ui-architecture/SKILL.md) |
 | Design product flows, onboarding, trust, or UX around human psychology | [Product psychology](../product-psychology/SKILL.md) |
@@ -49,7 +49,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Measure speed, FPS, startup, allocations, or size | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) for Rust or WASM tooling |
 | Test a feature's implementation approach before building (propose alternatives if it fails) | [Console spike](../console-spike/SKILL.md) |
 | Simulate and compare 2–3 competing ideas before building | [Idea simulation](../idea-simulation/SKILL.md) |
-| Trace callers, state/migrations, aliases, and rollback before changing shared code | [Blast radius](../blast-radius/SKILL.md) |
+| Changing a shared guard, identity check, or contract: trace callers, state/migrations, aliases, and rollback | [Blast radius](../blast-radius/SKILL.md) |
 | Port an external library or feature in-tree (license first, 1:1 parity then upgrade) | [Clean-room porting](../clean-room-porting/SKILL.md) |
 | Check if new subsystems have real callers, no stubs, and ground-truth output | [Wiring audit](../wiring-audit/SKILL.md) |
 | Adversarially try to break your own diff before commit or PR | [Interrogate diff](../interrogate-diff/SKILL.md) |
