@@ -25,6 +25,7 @@ Switch hats from author to hostile reviewer. **Try to break your own diff** befo
    - **Nothing fails** -> either **delete it** (dead/speculative code) or **add the missing failure test** (real invariant), never leave it unproved.
    - *Guardrail:* never delete an untested bounds, cleanup, or security/SSRF guard just because happy-path tests stay green.
 9. **Boringly clear, reviewable diff.** Prefer the obvious, flat implementation a human can verify in one read—strip clever indirection, premature generalization, and cosmetic churn that obscure the real behavior change.
+10. **Size budget vs. closest sibling.** Use the nearest comparable feature as a size budget. If the new production code is materially larger than its closest sibling, name the extra behavior that earns the extra lines—trim anything that duplicates an existing path.
 
 ## Output Format
 
