@@ -14,6 +14,8 @@ description: >-
 
 Model a multi-state workflow explicitly before coding it, instead of piling up booleans (`isLoading && !hasError && isRetrying`).
 
+**Quick flag test:** *if you're about to add a 2nd or 3rd `is*` / `has*` / `*_at` flag to track where something is in a process, stop and use `statechart`.* Skip it for pure CRUD tables, stateless calculations, or single-boolean toggles.
+
 **The transition table is the source of truth.** The diagram is a view of it. A picture shows the happy path well and hides missing edges, so never implement from an image alone. If table, diagram, and code disagree, stop and report the mismatch.
 
 ## Workflow
@@ -122,7 +124,7 @@ Rebuild the table from it, run step 3 against every state, and report missing ed
 
 ## Web Apps & Schemas
 
-For web feature workflows (checkout, onboarding, multi-step forms, uploads, auth, approvals, billing), map the transition table directly across all three layers—keep **static CRUD tables** with no lifecycle as plain typed schemas instead:
+For web and backend workflows (checkout/payments, auth/invites/OAuth, background jobs/webhooks, AI agent/streaming runs, uploads/sync/offline, approvals/wizards, WebSockets/media, interactive editors), map the transition table directly across all three layers—keep **static CRUD tables** with no lifecycle as plain typed schemas instead:
 
 - **DB schema:** store an explicit `status` enum/constraint instead of nullable boolean soup (`is_paid`, `is_failed`, `cancelled_at`). Add DB `CHECK` constraints so state-specific columns (e.g., `failure_reason`, `paid_at`) are required in that state and forbidden in others.
 - **API & concurrency:** enforce transitions server-side with compare-and-swap (`UPDATE ... WHERE id = ? AND status = ?`) and idempotency keys so double-clicks, refreshes, and duplicate webhooks cannot corrupt state or repeat effects. Return explicit `409 Conflict` (or idempotent replay) on disallowed moves.
