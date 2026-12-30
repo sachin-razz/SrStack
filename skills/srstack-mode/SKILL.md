@@ -38,6 +38,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Need | Skill |
 |---|---|
 | Quick alignment check on our 4 core engineering pillars | [Our way](../our-way/SKILL.md) |
+| Over-cautious / speculative design: ship simple first, collect data, measure before hardening | [Simple first](../simple-first/SKILL.md) |
 | Initialize a new repository | [Project bootstrap](../project-bootstrap/SKILL.md) |
 | Boundaries, line framing, parsing, core APIs, or state — *validate/normalize at the edge; extend the existing owner before adding a second path* | [Core architecture principles](../core-architecture-principles/SKILL.md) |
 | Multi-state workflows, web app flows, DB/API status schemas, or adding a 2nd/3rd `is*`/`has*`/`*_at` flag | [Statechart](../statechart/SKILL.md) |
