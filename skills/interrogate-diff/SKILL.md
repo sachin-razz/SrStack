@@ -25,7 +25,11 @@ Switch hats from author to hostile reviewer. **Try to break your own diff** befo
    - **Nothing fails** -> either **delete it** (dead/speculative code) or **add the missing failure test** (real invariant), never leave it unproved.
    - *Guardrail:* never delete an untested bounds, cleanup, or security/SSRF guard just because happy-path tests stay green.
 9. **Boringly clear, reviewable diff.** Prefer the obvious, flat implementation a human can verify in one read—strip clever indirection, premature generalization, and cosmetic churn that obscure the real behavior change.
-10. **Size budget vs. closest sibling.** Use the nearest comparable feature as a size budget. If the new production code is materially larger than its closest sibling, name the extra behavior that earns the extra lines—trim anything that duplicates an existing path.
+10. **Size budget & domain cohesion.** Use the nearest comparable feature as a size budget—if new production code is materially larger, name the extra behavior earning those lines and trim duplicated paths. Also flag unrelated domains piling into an existing module/directory instead of giving them their own home.
+11. **Spec promises, concurrency & black-box honesty.**
+    - **1-to-1 clause check:** map every requirement sentence in the spec/contract to the exact assertion or mechanism enforcing it; flag dropped, softened, or re-scoped promises (e.g., smaller input scale, unhidden state, missing refusal check).
+    - **Combined means simultaneous:** when a spec asks for combined/concurrent behavior under load, verify defenses run together in one live process—do not pass off sequential per-mode sub-tests as combined coverage.
+    - **No white-box backdoors:** verify contracts through external observable behavior; flag tests/graders that depend on cooperating side-files, raw pointers, self-reported counts, or hidden mode switches unless part of the public contract.
 
 ## Output Format
 

@@ -1,21 +1,28 @@
 ---
 name: blast-radius
 description: >-
-  Use when changing, renaming, deleting, or migrating a shared symbol, schema,
-  API, or contract: trace direct and implicit multi-hop breakages, check state
-  and aliases, prove core safety assumptions by running real code, and separate
-  confirmed risks from checked-and-cleared risks.
+  Use on any change, fix, plan, or diff review where being wrong could silently
+  break or shift behavior outside the edited lines — shared code or resources,
+  un-greppable external consumers, delayed or persisted state, failure cascades,
+  defaults/UX, or non-code config, moves, and rules. Trace direct and multi-hop
+  ripples, scale depth to risk, prove safety assumptions by running real code,
+  and separate confirmed risks from checked-and-cleared risks.
 ---
 
 # Blast Radius
 
-Map what can break **before** touching shared code, schemas, or contracts—and **prove** the safety assumptions instead of writing a convincing guess.
+Before editing — or when auditing a plan or diff — ask one question:
+
+> **If I am wrong about this change, what else could silently break or behave differently outside the lines right in front of me?**
+
+Scale depth to risk: skip when nothing outside the edited file/test can break (fast path), write 2–3 lines for a single hidden ripple, and run the full steps below when ripples cross consumers, state, time, or trust boundaries.
 
 ## Steps
 
-1. **Trace direct *and* implicit multi-hop references.**
+1. **Trace direct *and* implicit multi-hop ripples.**
    - Search callers, imports, dynamic/string lookups, CLI flags, config keys, tests, and docs across the repo and **sibling/staging consumers** that reuse shared core packages or wire protocols.
-   - Go beyond symbol grep: check implicit breakages several hops downstream—API JSON shape changes, DB column mismatches, wire-format shifts, feature flags, caches, background jobs, and **downstream side effects** (telemetry, outbound emails/webhooks, real-time broadcasts, cache invalidation, billing/meters).
+   - Check **un-greppable external consumers** (CLI stdout/exit codes, API JSON shape, webhooks, deep links, SEO URLs, MCP schemas, bookmarks) and **non-code changes** (file moves breaking cross-repo links, CI/lint/deny rules, toolchain bumps, agent skills/rules).
+   - Check **delayed & amplifying effects** — caches, TTLs, cron/retention jobs, scheduled dates, rollback reading new-format state, retries/timeouts/fallbacks turning slowness into cascades, downstream side effects (telemetry, emails, broadcasts, billing/meters), and UX/default shifts that break user trust or muscle memory.
 2. **Check tenant isolation, state & migrations.**
    - Verify changed queries, endpoints, and cache keys preserve the **tenant/resource scope guard** (no IDOR leak) and partition-key prefix.
    - Identify affected DB tables, columns, caches, serialized files, wire formats, and in-flight jobs. Plan a reversible migration (never overload columns or skip migrations silently), and **prove risky migrations on a scratch DB** before running on real state.

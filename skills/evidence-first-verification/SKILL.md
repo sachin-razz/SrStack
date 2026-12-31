@@ -29,7 +29,7 @@ Before claiming anything is fixed, passing, clean, or done:
 
 ## Choose the proof
 
-- **Keep tests deterministic.** Avoid tests that depend on `sleep()` timing or unrelated global state; synchronize on real signals, events, or barriers so delays never mask races. When no barrier exists (e.g., OS exit/signal races), run the repro back-to-back 10–20× instead of guessing from one run. Script repeatable checks deterministically rather than relying on a one-time manual look.
+- **Keep tests deterministic (gate new `sleep()` / silence checks).** Scan the diff for newly added fixed `sleep()` calls or silence-window timeouts (`"no reply in 40 ms == blocked"`). Synchronize on real signals, events, barriers, or kernel state instead; when no barrier exists (e.g., OS exit/signal races), record the timing assumption explicitly and run the repro back-to-back 10–20× instead of guessing from one run. Script repeatable checks deterministically rather than relying on a one-time manual look.
 - Use a local process, realistic fixture, scratch database, or loopback service by default. If the relevant behavior requires a live external target and the task authorizes it, use the smallest safe target that exercises that behavior. Keep automated regression tests isolated from external services.
 - For websites and apps, verify the real rendered page/flow (console/network errors, empty/loading/error states, and responsive layout when UI changed).
 - For docs, configuration, and skills, run the relevant validator, render, or read-only smoke check. State what the check covers. For a measured performance claim, use [benchmark audit](../bench-audit/SKILL.md).

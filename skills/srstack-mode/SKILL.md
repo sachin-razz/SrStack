@@ -50,7 +50,7 @@ The live console proof applies to both paths. A real local process, file, databa
 | Measure speed, FPS, startup, allocations, or size — *warmup, tail percentiles, raw+compressed (Rust/WASM: read the `rust-` companion for `black_box`/allocs)* | [Benchmark audit](../bench-audit/SKILL.md), plus [Rust benchmark audit](../rust-bench-audit/SKILL.md) |
 | Test a feature's implementation approach before building (propose alternatives if it fails) | [Console spike](../console-spike/SKILL.md) |
 | Simulate and compare 2–3 competing ideas before building | [Idea simulation](../idea-simulation/SKILL.md) |
-| Changing a shared guard, identity check, or contract: trace callers, state/migrations, aliases, and rollback | [Blast radius](../blast-radius/SKILL.md) |
+| Any change, fix, plan, or diff review where a mistake could ripple outside the edited lines (callers, external contracts, delayed state, failure cascades, UX defaults, config/moves/rules) — scale depth to risk | [Blast radius](../blast-radius/SKILL.md) |
 | Port an external library or feature in-tree (license first, 1:1 parity then upgrade) | [Clean-room porting](../clean-room-porting/SKILL.md) |
 | Check if new subsystems have real callers, no stubs, and ground-truth output | [Wiring audit](../wiring-audit/SKILL.md) |
 | Adversarially try to break your own diff before commit or PR | [Interrogate diff](../interrogate-diff/SKILL.md) |
